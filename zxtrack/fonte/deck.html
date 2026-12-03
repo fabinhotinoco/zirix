@@ -13,6 +13,7 @@
     &modo=pdf       páginas em fluxo, estado final (exportar PDF)
     &modo=video     palco único; window.render(t) desenha o instante t (s)
     &corte=15       versão curta (~15 s) para anúncios e Status
+    &ping=1         fecho com um anel de radar saindo das ondas (opcional; padrão: sem)
   Roteiro de tempos: window.TIMELINE (lido pelo render e pela trilha).
 -->
 <style>
@@ -162,7 +163,8 @@ body.v .contact{margin-top:40px}
 .marca{position:relative;width:1080px;aspect-ratio:3.03304}
 body.v .marca{width:900px}
 .marca img{position:absolute;inset:0;width:100%;height:100%}
-.marca .onda{transform-origin:17% 58%}
+.marca .onda{transform-origin:15.4% 45.9%}   /* centro dos arcos (ajuste de círculo) */
+.marca .ping{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .marca .barra{transform-origin:50% 100%}
 .final .lema{font-family:'JetBrains Mono',monospace;font-size:30px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:72px}
 .final .por{display:flex;align-items:center;gap:20px;margin-top:110px;font-size:30px;color:var(--muted)}
@@ -255,6 +257,7 @@ const q = new URLSearchParams(location.search);
 const ORI = q.get('o') === 'v' ? 'v' : 'h';
 const MODO = q.get('modo') || 'pdf';
 const H = ORI === 'h';
+const PING = q.get('ping') === '1' && MODO === 'video';   // padrão: sem o anel (aprovado assim)
 document.body.classList.add(ORI, 'modo-' + MODO);
 // versão curta: capa, 3 telas, CTA e logo (durações em batidas)
 const CURTO = [['capa', 5], ['frota', 5], ['telemetria', 5], ['alarmes', 5], ['cta', 5], ['logo', 5]];
@@ -280,7 +283,7 @@ const pts = (s, d0 = .45) => `<div class="points">${s.pts.map((p, k) => `<div cl
 const MODELOS = {
   capa: (s, i) => `
     <div class="photo" data-in="kb" data-d="0"></div>
-    <div class="lg" data-in="fade" data-d=".1"><img class="logo-hd" src="assets/zxtrack_logo_hd.png" style="height:${H ? 92 : 104}px"></div>
+    <div class="lg" data-in="fade" data-d=".1"><img class="logo-hd" src="assets/logo/zxtrack_completo.png" style="height:${H ? 92 : 104}px"></div>
     <div class="inner">
       <div class="eyebrow" data-in="left" data-d=".3">Apresentação comercial</div>
       <h1 class="title">${words('Uma plataforma para toda a sua frota.', .4, .06)}</h1>
@@ -347,7 +350,8 @@ MODELOS.logo = s => {
   const L = (n, cls, kind, d) => `<img class="${cls}" src="assets/logo/zxtrack_${n}.png" data-in="${kind}" data-d="${d}">`;
   return `<div class="inner">
     <div class="marca">${L('onda3', 'onda', 'onda', .62)}${L('onda2', 'onda', 'onda', .5)}${L('onda1', 'onda', 'onda', .38)}
-      ${L('zx', '', 'zx', .05)}${L('barra', 'barra', 'barra', .78)}${L('sufixo', '', 'sufixo', .88)}</div>
+      ${L('zx', '', 'zx', .05)}${L('barra', 'barra', 'barra', .78)}${L('sufixo', '', 'sufixo', .88)}
+      ${PING ? '<svg class="ping" viewBox="0 0 2754 908"><path data-in="ping" data-d="1" fill="none" stroke="#ff5a68" stroke-width="16" stroke-linecap="round"/></svg>' : ''}</div>
     <div class="lema" data-in="up" data-d="1.25">${s.sufixo}</div>
     <div class="por" data-in="fade" data-d="1.55"><span>uma solução</span><img src="assets/zirix_white.png"></div>
   </div>`;
@@ -369,6 +373,21 @@ const clamp = x => Math.max(0, Math.min(1, x));
 const sections = [...document.querySelectorAll('.slide')];
 const anims = sections.map(sec => [...sec.querySelectorAll('[data-in]')].map(el => ({ el, kind: el.dataset.in, d: +el.dataset.d })));
 
+/**
+ * Anel de radar: um único arco que sai da onda externa quando o logo termina
+ * de montar, cresce e some em 1,6 s.
+ * geo: centro e raio da onda externa e o espaço entre ondas, nas unidades do SVG.
+ */
+function radar(path, lt, geo) {
+  if (lt < 0) { path.setAttribute('d', ''); path.style.opacity = 0; return; }
+  const VIDA = 1.6, a0 = 128 * Math.PI / 180, a1 = 232 * Math.PI / 180;
+  const arco = r => `M${geo.cx + r * Math.cos(a0)} ${geo.cy + r * Math.sin(a0)} A${r} ${r} 0 0 1 ${geo.cx + r * Math.cos(a1)} ${geo.cy + r * Math.sin(a1)}`;
+  if (lt > VIDA) { path.setAttribute('d', ''); path.style.opacity = 0; return; }
+  const k = lt / VIDA, e = 1 - Math.pow(1 - k, 2);
+  path.setAttribute('d', arco(geo.r0 + e * 2.6 * geo.passo));
+  path.style.opacity = 0.8 * Math.pow(1 - k, 1.2);
+}
+
 function aplica(o, lt, dur) {
   const p = easeOut(clamp((lt - o.d) / .5));
   const s = o.el.style;
@@ -386,6 +405,7 @@ function aplica(o, lt, dur) {
       s.opacity = p * pulso; s.transform = `scale(${.55 + .45 * p})`; break;
     }
     case 'barra': s.opacity = p; s.transform = `scaleY(${p})`; break;
+    case 'ping': o.el.setAttribute('d', ''); radar(o.el, lt - o.d, { cx: 425, cy: 417, r0: 411, passo: 150 }); break;
     case 'sufixo': s.opacity = p; s.clipPath = `inset(0 ${(1 - p) * 42}% 0 0)`; s.transform = `translateX(${(1 - p) * -24}px)`; break;
     case 'screen': { // entra subindo e segue num zoom lento até o fim do slide
       const k = clamp(lt / dur);

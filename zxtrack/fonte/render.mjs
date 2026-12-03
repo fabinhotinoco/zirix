@@ -9,6 +9,8 @@
 // Opcionais em qualquer comando:
 //   --deck <arquivo.html>  usa outro deck (ex.: o vídeo do ZXits)
 //   --corte 15             versão curta do roteiro (~15 s)
+//   --q 'ping=1'           parâmetros extras na URL do deck
+//   --de 44 --ate 49.4     (vídeo) renderiza só esse trecho, com o áudio alinhado
 //
 // O vídeo é desenhado quadro a quadro por window.render(t): o resultado é
 // determinístico e não depende da velocidade da máquina.
@@ -29,13 +31,16 @@ const kDeck = ARGS.indexOf('--deck');
 const DECK = pathToFileURL(kDeck >= 0 ? path.resolve(ARGS.splice(kDeck, 2)[1]) : path.join(AQUI, 'deck.html')).href;
 const kCorte = ARGS.indexOf('--corte');
 const CORTE = kCorte >= 0 ? `&corte=${ARGS.splice(kCorte, 2)[1]}` : '';
+const tira = n => { const k = ARGS.indexOf(n); return k >= 0 ? ARGS.splice(k, 2)[1] : null; };
+const QX = tira('--q'), EXTRA = QX ? '&' + QX : '';
+const DE = +(tira('--de') ?? 0), ATE = tira('--ate');
 const DIM = { h: [1920, 1080], v: [1080, 1920] };
 
 async function abre(o, modo, escala = 1) {
   const [w, h] = DIM[o];
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: escala });
-  await page.goto(`${DECK}?o=${o}&modo=${modo}${CORTE}`);
+  await page.goto(`${DECK}?o=${o}&modo=${modo}${CORTE}${EXTRA}`);
   await page.evaluate(() => window.PRONTO);
   return { browser, page, w, h };
 }
@@ -69,16 +74,17 @@ async function tempos(saida, o = 'h') {
 async function video(o, escala, fps, saida, audio, { crf = 18, maxMb = 0 } = {}) {
   const { browser, page, w, h } = await abre(o, 'video', escala);
   const dur = +process.env.ZX_DUR || await page.evaluate(() => window.DURACAO);
-  const nq = Math.round(dur * fps);
+  const t0 = DE, t1 = ATE != null ? Math.min(+ATE, dur) : dur;
+  const nq = Math.round((t1 - t0) * fps);
   const W = w * escala, H = h * escala;
 
   // Com teto de tamanho (WhatsApp), calcula o bitrate de vídeo para caber.
   const venc = maxMb
-    ? ['-b:v', `${Math.floor((maxMb * 8e6 * 0.94) / dur - 192e3)}`, '-maxrate', `${Math.floor((maxMb * 8e6 * 1.3) / dur)}`, '-bufsize', '8M']
+    ? ['-b:v', `${Math.floor((maxMb * 8e6 * 0.94) / (t1 - t0) - 192e3)}`, '-maxrate', `${Math.floor((maxMb * 8e6 * 1.3) / (t1 - t0))}`, '-bufsize', '8M']
     : ['-crf', String(crf)];
   const args = [
     '-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
-    ...(audio ? ['-i', audio] : []),
+    ...(audio ? ['-ss', String(t0), '-i', audio] : []),
     '-c:v', 'libx264', '-preset', 'slow', '-profile:v', 'high', '-pix_fmt', 'yuv420p', ...venc,
     '-vf', `scale=${W}:${H}:flags=lanczos`, '-r', String(fps), '-movflags', '+faststart',
     ...(audio ? ['-c:a', 'aac', '-b:a', '192k', '-shortest'] : []),
@@ -87,12 +93,12 @@ async function video(o, escala, fps, saida, audio, { crf = 18, maxMb = 0 } = {})
   const ff = spawn('ffmpeg', args, { stdio: ['pipe', 'inherit', 'inherit'] });
   const fim = new Promise((ok, erro) => ff.on('close', c => (c === 0 ? ok() : erro(new Error('ffmpeg ' + c)))));
 
-  const t0 = Date.now();
+  const relogio = Date.now();
   for (let f = 0; f < nq; f++) {
-    await page.evaluate(t => window.render(t), f / fps);
+    await page.evaluate(t => window.render(t), t0 + f / fps);
     const buf = await page.screenshot({ type: 'jpeg', quality: 95 });
     if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
-    if (f % 150 === 0) console.log(`${saida}: quadro ${f}/${nq} (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
+    if (f % 150 === 0) console.log(`${saida}: quadro ${f}/${nq} (${((Date.now() - relogio) / 1000).toFixed(0)}s)`);
   }
   ff.stdin.end();
   await fim;
