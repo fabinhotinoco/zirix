@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ZXtrack · Apresentação comercial</title>
+<!--
+  Fonte única da apresentação ZXtrack (slides em PDF e vídeos).
+  Visual: o do deck atual do ZXtrack (base/deck-atual): grafite, cartões
+  escuros, vermelho #d1172f, DM Sans + JetBrains Mono, faixa vermelha no pé.
+
+  Parâmetros de URL:
+    ?o=h | v        orientação: 16:9 (1920x1080) ou 9:16 (1080x1920)
+    &modo=pdf       páginas em fluxo, estado final (exportar PDF)
+    &modo=video     palco único; window.render(t) desenha o instante t (s)
+  Roteiro de tempos: window.TIMELINE (lido pelo render e pela trilha).
+-->
+<style>
+@font-face{font-family:'DM Sans';font-weight:400;src:url(fonts/dm-sans-latin-400-normal.woff2) format('woff2'),url(fonts/dm-sans-latin-ext-400-normal.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-weight:500;src:url(fonts/dm-sans-latin-500-normal.woff2) format('woff2'),url(fonts/dm-sans-latin-ext-500-normal.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-weight:700;src:url(fonts/dm-sans-latin-700-normal.woff2) format('woff2'),url(fonts/dm-sans-latin-ext-700-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-weight:400;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2'),url(fonts/jetbrains-mono-latin-ext-400-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-weight:700;src:url(fonts/jetbrains-mono-latin-700-normal.woff2) format('woff2'),url(fonts/jetbrains-mono-latin-ext-700-normal.woff2) format('woff2')}
+
+:root{
+  --bg:#171c20; --card:#0e1215; --line:#2a3137; --text:#f2f3ee; --muted:#a7aeb1;
+  --red:#d1172f; --red-txt:#ff4a5c; --gold:#e5b53a;
+  --W:1920px; --H:1080px; --pad:120px;
+}
+body.v{ --W:1080px; --H:1920px; --pad:76px; }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000}
+body{font-family:'DM Sans',sans-serif;color:var(--text);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+
+.slide{position:relative;width:var(--W);height:var(--H);overflow:hidden;background:var(--bg)}
+.slide::after{content:'';position:absolute;left:0;right:0;bottom:0;height:12px;background:var(--red)}
+.slide.red{background:var(--red)}
+.slide.red::after{display:none}
+@page{margin:0}
+body.modo-pdf{display:flex;flex-direction:column}
+body.modo-pdf .slide{flex:none;page-break-after:always;break-after:page;break-inside:avoid}
+body.modo-pdf .slide:last-of-type{page-break-after:auto;break-after:auto}
+body.modo-video .slide{position:absolute;left:0;top:0;visibility:hidden}
+
+/* ---------- tipografia ---------- */
+.eyebrow{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:24px;letter-spacing:.12em;text-transform:uppercase;color:var(--red-txt)}
+.red .eyebrow{color:#fff;opacity:.85}
+.title{font-weight:700;font-size:68px;line-height:1.06;letter-spacing:-.025em;margin-top:22px}
+.title .w{display:inline-block;white-space:pre}
+.lead{font-size:30px;line-height:1.45;color:var(--muted)}
+.foot{position:absolute;left:var(--pad);right:var(--pad);bottom:48px;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:20px;letter-spacing:.06em;color:#8b9396;text-transform:uppercase}
+.red .foot{color:rgba(255,255,255,.75)}
+.tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:18px;letter-spacing:.08em;color:var(--gold);border:2px solid var(--gold);border-radius:8px;padding:4px 12px;text-transform:uppercase;vertical-align:middle;margin-left:18px}
+.inner{position:absolute;left:var(--pad);right:var(--pad);top:100px;bottom:120px;display:flex;flex-direction:column}
+
+/* ---------- logo ---------- */
+.logo{display:inline-flex;align-items:flex-end;height:var(--lh,96px)}
+.logo img{height:100%;display:block}
+.logo .bar{width:calc(var(--lh,96px)*.037);height:calc(var(--lh,96px)*.59);background:currentColor;margin:0 calc(var(--lh,96px)*.145)}
+.logo .sfx{font-weight:700;font-size:calc(var(--lh,96px)*.5);line-height:1;letter-spacing:-.01em;transform:translateY(calc(var(--lh,96px)*-.085))}
+img.logo-hd{display:block}
+
+/* ---------- cartões ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:36px 40px}
+.card h3{font-weight:700;font-size:34px;letter-spacing:-.01em}
+.card p{font-size:26px;line-height:1.45;color:var(--muted);margin-top:10px}
+.ico{flex:none;width:56px;height:56px;color:var(--red-txt)}
+.ico svg{width:100%;height:100%}
+.card.ic{display:flex;gap:30px;align-items:flex-start}
+
+/* ---------- capa ---------- */
+.cover .photo{position:absolute;right:0;top:0;bottom:0;width:62%;background:url(assets/capa.jpg) center/cover}
+.cover .photo::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(23,28,32,.85) 22%,rgba(23,28,32,.15) 60%,rgba(23,28,32,0) 100%)}
+.cover .inner{justify-content:flex-end;right:auto;width:900px;bottom:150px}
+.cover .title{font-size:100px;line-height:1.02;margin-top:24px}
+.cover .lead{margin-top:30px;font-size:34px;max-width:760px}
+.cover .lg{position:absolute;left:var(--pad);top:96px}
+body.v .cover .photo{left:0;width:auto;bottom:auto;height:1080px}
+body.v .cover .photo::after{background:linear-gradient(0deg,var(--bg) 0%,var(--bg) 6%,rgba(23,28,32,.75) 26%,rgba(23,28,32,.1) 60%,rgba(23,28,32,.35) 100%)}
+body.v .cover .inner{width:auto;right:var(--pad);bottom:170px;justify-content:flex-end}
+body.v .cover .title{font-size:108px}
+body.v .cover .lead{font-size:38px;max-width:none}
+
+/* ---------- slides só de texto: conteúdo centrado e maior ---------- */
+.desafio .inner,.ids .inner,.solucoes .inner,.porque .inner{justify-content:center}
+.desafio .card,.porque .card{padding:44px 46px}
+.desafio .card h3,.porque .card h3,.ids .card h3{font-size:38px}
+.desafio .card p,.porque .card p,.ids .card p,.sol p{font-size:28px}
+.desafio .title,.ids .title,.solucoes .title,.porque .title{font-size:76px}
+/* ---------- desafio ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
+body.v .grid2{grid-template-columns:1fr;gap:22px}
+body.v .card h3,body.v .desafio .card h3,body.v .porque .card h3,body.v .ids .card h3{font-size:42px}
+body.v .card p,body.v .desafio .card p,body.v .porque .card p,body.v .ids .card p,body.v .sol p{font-size:32px}
+body.v .inner{top:120px;bottom:150px;justify-content:center}
+body.v .title,body.v .desafio .title,body.v .ids .title,body.v .solucoes .title,body.v .porque .title{font-size:90px}
+body.v .eyebrow{font-size:28px}
+
+/* ---------- tela da plataforma ---------- */
+.row{display:flex;gap:72px;margin-top:48px;align-items:flex-start;flex:1;min-height:0}
+.frame{flex:none;border-radius:16px;overflow:hidden;background:#fff;border:2px solid var(--red);box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.frame img{display:block;width:100%}
+.phones{flex:none;display:flex;gap:22px}
+.phone{border-radius:40px;border:10px solid #050708;background:#050708;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08)}
+.phone img{display:block;height:100%;border-radius:30px}
+.points{flex:1;display:flex;flex-direction:column;gap:34px;padding-top:4px}
+.pt{border-left:3px solid var(--red);padding-left:26px}
+.pt b{display:block;font-weight:700;font-size:32px;letter-spacing:-.01em}
+.pt span{display:block;font-size:26px;line-height:1.42;color:var(--muted);margin-top:6px}
+body.v .row{flex-direction:column;gap:60px;margin-top:60px;align-items:stretch;flex:none}
+body.v .frame,body.v .phones{align-self:center}
+body.v .points{gap:32px}
+body.v .pt b{font-size:40px}
+body.v .pt span{font-size:32px}
+
+/* ---------- identificação ---------- */
+.ids-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:56px}
+.lgpd{margin-top:26px;display:flex;gap:22px;align-items:center;border:2px solid var(--gold);background:rgba(229,181,58,.08);border-radius:18px;padding:26px 34px;font-size:25px;line-height:1.45;color:#efe7cf}
+.lgpd b{color:var(--gold)}
+.lgpd svg{flex:none;width:44px;height:44px;color:var(--gold)}
+body.v .ids-grid{grid-template-columns:1fr;gap:20px}
+body.v .lgpd{font-size:29px}
+
+/* ---------- soluções ---------- */
+.sols{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:56px}
+.sol{padding:34px 34px 38px}
+.sol.on{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.sol .logo{--lh:58px;color:#fff}
+.sol p{margin-top:22px}
+.note{margin-top:30px;font-size:27px;color:var(--muted)}
+.note b{color:var(--red-txt)}
+body.v .sols{grid-template-columns:1fr 1fr;gap:20px}
+body.v .sol .logo{--lh:60px}
+body.v .note{font-size:31px}
+
+/* ---------- por que ---------- */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:56px}
+body.v .why{grid-template-columns:1fr;gap:20px}
+
+/* ---------- CTA (vermelho) ---------- */
+.cta .inner{flex-direction:row;gap:96px;align-items:center}
+.cta .col{flex:1}
+.cta .title{font-size:84px}
+.steps{flex:1;display:flex;flex-direction:column;gap:20px}
+.step{background:var(--card);border-radius:20px;padding:30px 36px;display:flex;gap:26px}
+.step .n{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:30px;color:var(--red-txt)}
+.step h3{font-weight:700;font-size:32px}
+.step p{font-size:24px;color:var(--muted);margin-top:6px;line-height:1.4}
+.contact{margin-top:48px;background:var(--text);color:var(--card);border-radius:20px;padding:30px 36px;display:inline-block}
+.contact small{display:block;font-weight:700;font-size:22px;color:var(--red)}
+.contact div{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:36px;margin-top:6px}
+body.v .cta .inner{flex-direction:column;align-items:stretch;gap:56px;justify-content:center}
+body.v .cta .col{flex:none}
+body.v .cta .title{font-size:96px}
+body.v .step h3{font-size:38px}
+body.v .step p{font-size:29px}
+body.v .contact{margin-top:40px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+/* =====================================================================
+   Ritmo: 125 BPM (1 tempo = 0,48 s). Toda troca de slide cai num tempo
+   da música, então as durações são múltiplos de 0,48 s.
+   ===================================================================== */
+const BEAT = 60 / 125;
+const B = n => +(n * BEAT).toFixed(4);
+
+// ícones de traço (24x24), herdam a cor do texto
+const ICO = {
+  lupa: '<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/>',
+  barras: '<path d="M3 21h18M6 17V9M10 17V5M14 17v-6M18 17V8"/>',
+  alerta: '<path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.2v.3"/>',
+  dados: '<ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/>',
+  escudo: '<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+  codigo: '<path d="m9 8-5 4 5 4M15 8l5 4-5 4"/>',
+  pessoas: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/>',
+  elo: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1.2-1.2"/>',
+};
+const icone = k => `<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</svg></span>`;
+
+/* =====================================================================
+   Conteúdo (baseado no deck atual do ZXtrack e no mapa do produto)
+   ===================================================================== */
+const TELA_FOOT = 'Telas reais · dados de clientes ocultos';
+const DIMS = { frota:[2000,1230], viagens:[2000,1230], telemetria:[2000,1125], economia:[2000,1125], ranking:[2000,1125], alarmes:[2632,1812], aovivo:[2632,1812] };
+
+const SLIDES = [
+  { tipo:'capa', dur:B(8) },
+  { tipo:'desafio', dur:B(7), eyebrow:'O desafio',
+    titulo:'Gerenciar frota exige enxergar além do mapa.',
+    cards:[
+      ['lupa','Visibilidade limitada','Sem informação confiável do veículo em campo, a decisão é tomada no escuro.'],
+      ['barras','Custos fora de controle','Combustível, motor ocioso, desgaste prematuro e paradas não planejadas.'],
+      ['alerta','Riscos operacionais','Desvios, uso indevido do veículo e condução de risco sem evidência.'],
+      ['dados','Dados espalhados','Rastreador, câmera e telemetria em sistemas diferentes, com relatório manual.'],
+    ] },
+  { tipo:'tela', dur:B(6), img:'frota', eyebrow:'Monitoramento',
+    titulo:'Toda a frota, ao vivo, em uma tela.',
+    pts:[['Status em um clique','Ligados, desligados, em viagem, parados e sem dado.'],['Tudo na mesma linha','Ignição, velocidade, motorista e equipamento.'],['Busca global','Qualquer veículo, motorista ou tela a partir do teclado.']] },
+  { tipo:'tela', dur:B(6), img:'viagens', eyebrow:'Viagens',
+    titulo:'Cada viagem reconstituída, do início ao fim.',
+    pts:[['Resumo do dia','Viagens, distância, tempo em condução e paradas.'],['Velocidade e giro','Curvas da viagem, com o motorista vinculado.'],['Exporta em PDF e Excel','Sem montar relatório na mão.']] },
+  { tipo:'tela', dur:B(6), img:'telemetria', eyebrow:'Telemetria · ZXmetric',
+    titulo:'Consumo, custo e segurança em um painel.',
+    pts:[['Consumo médio em km/L','E o custo do combustível pelo preço do seu litro.'],['Eventos por 100 km','Compara frotas e clientes de tamanhos diferentes.'],['Por cliente','Do melhor para o pior, no período que você escolher.']] },
+  { tipo:'tela', dur:B(6), img:'economia', eyebrow:'Faixas de condução',
+    titulo:'Quanto da condução está nas faixas boas.',
+    pts:[['Boa, neutra ou ruim','Econômica, motor ocioso, giro baixo, faixa vermelha.'],['Como melhorar','Cada faixa traz a orientação para o motorista.'],['Dia a dia','A evolução da semana, veículo por veículo.']] },
+  { tipo:'tela', dur:B(6), img:'ranking', eyebrow:'Ranking de motoristas',
+    titulo:'O diesel que sobra tem nome.',
+    pts:[['Nota de 0 a 10','Economia e segurança na mesma régua.'],['Os 5 melhores','Em destaque, para reconhecer quem dirige bem.'],['Busca e exportação','Por motorista, cliente e período.']] },
+  { tipo:'tela', dur:B(6), img:'alarmes', eyebrow:'ZXvideo · Vídeo com IA',
+    titulo:'Os alarmes que importam, por severidade.',
+    pts:[['ADAS e DMS','Saída de faixa, colisão, celular, fadiga, cinto.'],['Crítica, alta, média','A equipe trata primeiro o que pesa mais.'],['Dia a dia por tipo','E os veículos envolvidos em cada alarme.']] },
+  { tipo:'tela', dur:B(6), img:'aovivo', eyebrow:'Vídeo ao vivo',
+    titulo:'Qualquer veículo da frota, ao vivo.',
+    pts:[['Grade de 1, 4 ou 9','Câmeras lado a lado, até 5 canais por veículo.'],['Consumo de dados','Cada câmera mostra o quanto usou do chip.'],['Gravações','Recupere o que aconteceu, direto do cartão.']] },
+  { tipo:'ids', dur:B(6), eyebrow:'Identificação do motorista',
+    titulo:'Saiba quem está dirigindo cada veículo.',
+    cards:[['RFID','Cartão, iButton ou tag vinculado ao cadastro.'],['Facial','Câmera com IA e motoristas autorizados por veículo.'],['Escalas','Vínculo do condutor ao veículo por período.'],['Motorista × viagem','Eventos, faixas e alarmes atribuídos a quem dirigia.']],
+    lgpd:'<b>LGPD:</b> o uso de biometria facial exige base legal e transparência com os colaboradores, sob responsabilidade da empresa contratante.' },
+  { tipo:'app', dur:B(6), eyebrow:'App do motorista', tag:'Em validação',
+    titulo:'O motorista vê a nota, assume o veículo e navega.',
+    pts:[['Nota do mês','Economia e segurança, com a posição na filial.'],['Assumir o veículo','QR code, placa ou número da câmera.'],['Rota e avisos','Mapa da rota com aviso de velocidade e desvio.']] },
+  { tipo:'solucoes', dur:B(6), eyebrow:'Uma plataforma, várias soluções',
+    titulo:'Escolha o que a sua operação precisa.',
+    sols:[['track','Base: rastreamento, viagens, áreas e histórico.'],['metric','Telemetria CAN: combustível, RPM e eventos de condução.'],['video','Vídeo com IA embarcada: ADAS, DMS, ao vivo e gravações.'],['clean','Coleta urbana: telemetria, câmera traseira e NR-38.']],
+    nota:'<b>Multimarca:</b> Newtec, Queclink, JMAK e câmeras Hikvision no mesmo painel.' },
+  { tipo:'porque', dur:B(6), eyebrow:'Por que a Zirix',
+    titulo:'Tecnologia própria e suporte de perto.',
+    cards:[['escudo','Mais de 18 anos','De experiência em rastreamento e gestão de frotas.'],['codigo','Plataforma própria','Desenvolvida no Brasil, com evolução contínua.'],['pessoas','CCO e suporte local','Central de controle própria e suporte técnico em português.'],['elo','Vários fabricantes','Compatibilidade levantada modelo a modelo, no catálogo.']] },
+  { tipo:'cta', dur:B(12) },
+];
+
+/* =====================================================================
+   Marcação
+   ===================================================================== */
+const q = new URLSearchParams(location.search);
+const ORI = q.get('o') === 'v' ? 'v' : 'h';
+const MODO = q.get('modo') || 'pdf';
+const H = ORI === 'h';
+document.body.classList.add(ORI, 'modo-' + MODO);
+const TOTAL = SLIDES.length;
+const pad2 = n => String(n).padStart(2, '0');
+
+/** Título em palavras animáveis; "|" força quebra de linha. */
+const words = (s, d0 = .1, step = .04) => {
+  const ws = s.split(' ');
+  return ws.map((w, i) => w === '|' ? '<br>' :
+    `<span class="w" data-in="up" data-d="${(d0 + i * step).toFixed(3)}">${w}${i < ws.length - 1 && ws[i + 1] !== '|' ? ' ' : ''}</span>`).join('');
+};
+/** Logo "ZX | sufixo" montado (para os cartões de solução). */
+const logo = (sfx, lh) => `<span class="logo" style="--lh:${lh}px"><img src="assets/zx_chip_dark.png"><span class="bar"></span><span class="sfx">${sfx}</span></span>`;
+
+const foot = (i, left = 'Zirix · ZXtrack') => `<div class="foot" data-in="fade" data-d=".5"><span>${left}</span><span>${pad2(i + 1)} / ${pad2(TOTAL)}</span></div>`;
+const head = (s, extra = '') => `<div class="eyebrow" data-in="left" data-d="0">${s.eyebrow}${extra}</div><h2 class="title">${words(s.titulo)}</h2>`;
+const pts = (s, d0 = .45) => `<div class="points">${s.pts.map((p, k) => `<div class="pt" data-in="${H ? 'left' : 'up'}" data-d="${(d0 + k * .12).toFixed(2)}"><b>${p[0]}</b><span>${p[1]}</span></div>`).join('')}</div>`;
+
+const MODELOS = {
+  capa: (s, i) => `
+    <div class="photo" data-in="kb" data-d="0"></div>
+    <div class="lg" data-in="fade" data-d=".1"><img class="logo-hd" src="assets/zxtrack_logo_hd.png" style="height:${H ? 92 : 104}px"></div>
+    <div class="inner">
+      <div class="eyebrow" data-in="left" data-d=".3">Apresentação comercial</div>
+      <h1 class="title">${words('Uma plataforma para toda a sua frota.', .4, .06)}</h1>
+      <p class="lead" data-in="up" data-d=".95">Rastreamento, telemetria e vídeo com IA em um só lugar.</p>
+    </div>
+    <div class="foot" data-in="fade" data-d="1"><span>Zirix · Dezembro 2026</span><span>zirix.com.br</span></div>`,
+
+  desafio: (s, i) => `
+    <div class="inner">${head(s)}
+      <div class="grid2">${s.cards.map((c, k) => `<div class="card ic" data-in="up" data-d="${(.4 + k * .1).toFixed(2)}">${icone(c[0])}<div><h3>${c[1]}</h3><p>${c[2]}</p></div></div>`).join('')}</div>
+    </div>${foot(i)}`,
+
+  tela: (s, i) => {
+    const [iw, ih] = DIMS[s.img];
+    const w = H ? Math.round(Math.min(1080, 620 * iw / ih)) : 928;
+    return `<div class="inner">${head(s)}
+      <div class="row">
+        <div class="frame" style="width:${w}px" data-in="screen" data-d=".22"><img src="assets/telas/${s.img}.jpg"></div>
+        ${pts(s)}
+      </div></div>${foot(i, TELA_FOOT)}`;
+  },
+
+  app: (s, i) => {
+    const ph = H ? 600 : 590;
+    return `<div class="inner">${head(s, `<span class="tag">${s.tag}</span>`)}
+      <div class="row">
+        <div class="phones" data-in="screen" data-d=".22">${['app_nota', 'app_assumir', 'app_rota'].map(n => `<div class="phone" style="height:${ph}px"><img src="assets/telas/${n}.jpg"></div>`).join('')}</div>
+        ${pts(s)}
+      </div></div>${foot(i, 'Telas do app · dados fictícios')}`;
+  },
+
+  ids: (s, i) => `
+    <div class="inner">${head(s)}
+      <div class="ids-grid">${s.cards.map((c, k) => `<div class="card" data-in="up" data-d="${(.4 + k * .1).toFixed(2)}"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('')}</div>
+      <div class="lgpd" data-in="up" data-d=".85"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICO.alerta}</svg><span>${s.lgpd}</span></div>
+    </div>${foot(i)}`,
+
+  solucoes: (s, i) => `
+    <div class="inner">${head(s)}
+      <div class="sols">${s.sols.map((c, k) => `<div class="card sol ${k === 0 ? 'on' : ''}" data-in="up" data-d="${(.4 + k * .1).toFixed(2)}">${logo(c[0], H ? 58 : 60)}<p>${c[1]}</p></div>`).join('')}</div>
+      <p class="note" data-in="up" data-d=".85">${s.nota}</p>
+    </div>${foot(i)}`,
+
+  porque: (s, i) => `
+    <div class="inner">${head(s)}
+      <div class="why">${s.cards.map((c, k) => `<div class="card ic" data-in="up" data-d="${(.4 + k * .1).toFixed(2)}">${icone(c[0])}<div><h3>${c[1]}</h3><p>${c[2]}</p></div></div>`).join('')}</div>
+    </div>${foot(i)}`,
+
+  cta: (s, i) => `
+    <div class="inner">
+      <div class="col">
+        <div class="eyebrow" data-in="left" data-d="0">Próximo passo</div>
+        <h2 class="title">${words('Comece com um piloto na sua operação.', .1, .06)}</h2>
+        <div class="contact" data-in="up" data-d=".7"><small>Fale com a Zirix</small><div>contato@zirix.com.br</div></div>
+      </div>
+      <div class="steps">${[['01', 'Escolha a operação', 'Uma linha ou um grupo de veículos e motoristas para acompanhar.'],
+        ['02', 'Instale e ative', 'Equipamentos instalados, cadastros criados e acesso liberado.'],
+        ['03', 'Acompanhe os resultados', 'Monitoramento, telemetria e vídeo com os seus dados reais.']]
+        .map((c, k) => `<div class="step" data-in="${H ? 'left' : 'up'}" data-d="${(.45 + k * .14).toFixed(2)}"><span class="n">${c[0]}</span><div><h3>${c[1]}</h3><p>${c[2]}</p></div></div>`).join('')}</div>
+    </div>${foot(i)}`,
+};
+
+const root = document.getElementById('root');
+root.innerHTML = SLIDES.map((s, i) => `<section class="slide ${s.tipo === 'cta' ? 'red' : ''} ${s.tipo === 'capa' ? 'cover' : s.tipo}" data-i="${i}">${MODELOS[s.tipo](s, i)}</section>`).join('');
+
+let acc = 0;
+window.TIMELINE = SLIDES.map((s, i) => { const t0 = acc; acc += s.dur; return { i, tipo: s.tipo, inicio: +t0.toFixed(4), fim: +acc.toFixed(4) }; });
+window.BPM = 125;
+window.DURACAO = +(acc + B(2)).toFixed(4);   // cauda: o último acorde soa enquanto escurece
+
+/* =====================================================================
+   Animação determinística: render(t) é função pura do tempo.
+   ===================================================================== */
+const easeOut = x => 1 - Math.pow(1 - x, 4);
+const clamp = x => Math.max(0, Math.min(1, x));
+const sections = [...document.querySelectorAll('.slide')];
+const anims = sections.map(sec => [...sec.querySelectorAll('[data-in]')].map(el => ({ el, kind: el.dataset.in, d: +el.dataset.d })));
+
+function aplica(o, lt, dur) {
+  const p = easeOut(clamp((lt - o.d) / .5));
+  const s = o.el.style;
+  switch (o.kind) {
+    case 'up': s.opacity = p; s.transform = `translateY(${(1 - p) * 36}px)`; break;
+    case 'left': s.opacity = p; s.transform = `translateX(${(1 - p) * -32}px)`; break;
+    case 'fade': s.opacity = p; break;
+    case 'kb': { // foto da capa: Ken Burns lento
+      const k = clamp(lt / (dur + .5)); s.opacity = easeOut(clamp(lt / .6));
+      s.transform = `scale(${1.1 - .08 * k})`; break;
+    }
+    case 'screen': { // entra subindo e segue num zoom lento até o fim do slide
+      const k = clamp(lt / dur);
+      s.opacity = p; s.transformOrigin = '30% 25%';
+      s.transform = `translateY(${(1 - p) * 64}px) scale(${(.965 + .035 * p) * (1 + .03 * k)})`; break;
+    }
+  }
+}
+
+window.render = function (t) {
+  const TL = window.TIMELINE, IN = .28;
+  sections.forEach((sec, i) => {
+    const seg = TL[i], next = TL[i + 1];
+    const lt = t - seg.inicio;
+    const vis = lt >= 0 && (!next || t < next.inicio + IN);
+    sec.style.visibility = vis ? 'visible' : 'hidden';
+    if (!vis) return;
+    const pe = easeOut(clamp(lt / IN));
+    sec.style.zIndex = i;
+    sec.style.opacity = i === 0 ? 1 : pe;
+    sec.style.transform = i === 0 ? '' : `translateY(${(1 - pe) * 3.5}%)`;
+    if (!next) { const f = clamp((t - (seg.fim + .1)) / (B(2) - .2)); sec.style.filter = f > 0 ? `brightness(${1 - f})` : ''; }
+    anims[i].forEach(o => aplica(o, lt, seg.fim - seg.inicio));
+  });
+};
+
+if (MODO === 'pdf') anims.forEach(list => list.forEach(o => aplica(o, 99, 1)));
+if (MODO === 'video') window.render(0);
+window.PRONTO = document.fonts.ready.then(() => Promise.all([...document.images].map(im => im.complete ? 1 : new Promise(r => { im.onload = im.onerror = r; }))));
+</script>
+</body>
+</html>

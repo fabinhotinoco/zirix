@@ -1,0 +1,89 @@
+{
+  "slides": [
+    {
+      "i": 0,
+      "tipo": "capa",
+      "inicio": 0,
+      "fim": 3.84
+    },
+    {
+      "i": 1,
+      "tipo": "desafio",
+      "inicio": 3.84,
+      "fim": 7.2
+    },
+    {
+      "i": 2,
+      "tipo": "tela",
+      "inicio": 7.2,
+      "fim": 10.08
+    },
+    {
+      "i": 3,
+      "tipo": "tela",
+      "inicio": 10.08,
+      "fim": 12.96
+    },
+    {
+      "i": 4,
+      "tipo": "tela",
+      "inicio": 12.96,
+      "fim": 15.84
+    },
+    {
+      "i": 5,
+      "tipo": "tela",
+      "inicio": 15.84,
+      "fim": 18.72
+    },
+    {
+      "i": 6,
+      "tipo": "tela",
+      "inicio": 18.72,
+      "fim": 21.6
+    },
+    {
+      "i": 7,
+      "tipo": "tela",
+      "inicio": 21.6,
+      "fim": 24.48
+    },
+    {
+      "i": 8,
+      "tipo": "tela",
+      "inicio": 24.48,
+      "fim": 27.36
+    },
+    {
+      "i": 9,
+      "tipo": "ids",
+      "inicio": 27.36,
+      "fim": 30.24
+    },
+    {
+      "i": 10,
+      "tipo": "app",
+      "inicio": 30.24,
+      "fim": 33.12
+    },
+    {
+      "i": 11,
+      "tipo": "solucoes",
+      "inicio": 33.12,
+      "fim": 36
+    },
+    {
+      "i": 12,
+      "tipo": "porque",
+      "inicio": 36,
+      "fim": 38.88
+    },
+    {
+      "i": 13,
+      "tipo": "cta",
+      "inicio": 38.88,
+      "fim": 44.64
+    }
+  ],
+  "duracao": 45.6
+}
