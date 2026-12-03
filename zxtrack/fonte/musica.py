@@ -177,19 +177,23 @@ def compor(tempos: dict) -> np.ndarray:
 
     t_desafio = slides[1]["inicio"]
     t_telas = slides[2]["inicio"]
-    quebra = next(s for s in slides if s["tipo"] == "ids")
-    t_cta = slides[-1]["inicio"]
+    # opcionais: a versão curta não tem quebra; o slide de logo fecha o vídeo
+    quebra = next((s for s in slides if s["tipo"] in ("ids", "quebra")), None)
+    logo = next((s for s in slides if s["tipo"] == "logo"), None)
+    t_cta = next((s for s in slides if s["tipo"] == "cta"), slides[-1])["inicio"]
     t_fim = slides[-1]["fim"]
+    t_final = logo["inicio"] if logo else t_fim - bar   # onde entra o acorde final
 
     # Lá menor: Am – F – C – G (um acorde por compasso)
     prog = [(45, [57, 60, 64]), (41, [57, 60, 65]), (48, [55, 60, 64]), (43, [55, 59, 62])]
     K, CL, HC, HO = kick(), clap(), hat(), hat(True)
 
     def chord_at(t: float):
-        return prog[int(t // bar) % 4]
+        # no fecho (logo) tudo fica no acorde final, Lá menor
+        return prog[0] if t >= t_final else prog[int(t // bar) % 4]
 
     # pad: em todo o vídeo, um acorde por compasso
-    nbars = int(np.ceil(t_fim / bar))
+    nbars = int(np.ceil(t_final / bar))
     for b in range(nbars):
         t0 = b * bar
         root, notes = prog[b % 4]
@@ -248,17 +252,24 @@ def compor(tempos: dict) -> np.ndarray:
             i += 1
 
     groove(t_desafio, t_telas, hats=False)
-    groove(t_telas, quebra["inicio"])
-    # quebra: só arpejo/pad + riser curto para a volta
-    rq = riser(quebra["fim"] - quebra["inicio"])
-    mix.add(rq, quebra["inicio"], 0.2, rev=0.3)
-    groove(quebra["fim"], t_cta)
-    groove(t_cta, t_cta + 2 * bar)
+    if quebra:
+        groove(t_telas, quebra["inicio"])
+        # quebra: só arpejo/pad + riser curto para a volta
+        rq = riser(quebra["fim"] - quebra["inicio"])
+        mix.add(rq, quebra["inicio"], 0.2, rev=0.3)
+        groove(quebra["fim"], t_cta)
+    else:
+        groove(t_telas, t_cta)
+    groove(t_cta, t_final if logo else t_cta + 2 * bar)
 
-    # impacto no começo do vídeo, na volta da quebra e no CTA
+    # impacto no começo do vídeo, na volta da quebra, no CTA e no logo
     mix.add(impact(), 0.0, 0.45, rev=0.4)
-    mix.add(impact(), quebra["fim"], 0.5, rev=0.4)
+    if quebra:
+        mix.add(impact(), quebra["fim"], 0.5, rev=0.4)
     mix.add(impact(), t_cta, 0.8, rev=0.5)
+    if logo:
+        mix.add(riser(2 * beat), t_final - 2 * beat, 0.18, rev=0.3)
+        mix.add(impact(), t_final, 0.9, rev=0.6)
 
     # swoosh discreto em cada troca de slide
     for s in slides[1:]:
@@ -266,9 +277,9 @@ def compor(tempos: dict) -> np.ndarray:
         mix.add(sw, s["inicio"] - len(sw) / SR, 0.5, pan=0.0, rev=0.2)
 
     # acorde final sustentado
-    L, R = pad_chord([57, 60, 64, 69, 45], dur - (t_fim - bar))
-    mix.add(L, t_fim - bar, 1.1, pan=-1, rev=0.6)
-    mix.add(R, t_fim - bar, 1.1, pan=1, rev=0.6)
+    L, R = pad_chord([57, 60, 64, 69, 45], dur - t_final)
+    mix.add(L, t_final, 1.1, pan=-1, rev=0.6)
+    mix.add(R, t_final, 1.1, pan=1, rev=0.6)
 
     # reverb por convolução com IR sintética (cauda de ~1,8 s)
     n_ir = int(1.8 * SR)

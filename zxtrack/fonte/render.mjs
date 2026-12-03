@@ -6,6 +6,10 @@
 //   node render.mjs video   <h|v> <escala> <fps> <arquivo.mp4> [audio.wav] [--crf N] [--max-mb N]
 //   node render.mjs tempos  <arquivo.json>            exporta a linha do tempo (para a trilha)
 //
+// Opcionais em qualquer comando:
+//   --deck <arquivo.html>  usa outro deck (ex.: o vídeo do ZXits)
+//   --corte 15             versão curta do roteiro (~15 s)
+//
 // O vídeo é desenhado quadro a quadro por window.render(t): o resultado é
 // determinístico e não depende da velocidade da máquina.
 import path from 'node:path';
@@ -20,14 +24,18 @@ import { mkdirSync, writeFileSync, statSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
-const DECK = pathToFileURL(path.join(AQUI, 'deck.html')).href;
+const ARGS = process.argv.slice(2);
+const kDeck = ARGS.indexOf('--deck');
+const DECK = pathToFileURL(kDeck >= 0 ? path.resolve(ARGS.splice(kDeck, 2)[1]) : path.join(AQUI, 'deck.html')).href;
+const kCorte = ARGS.indexOf('--corte');
+const CORTE = kCorte >= 0 ? `&corte=${ARGS.splice(kCorte, 2)[1]}` : '';
 const DIM = { h: [1920, 1080], v: [1080, 1920] };
 
 async function abre(o, modo, escala = 1) {
   const [w, h] = DIM[o];
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: escala });
-  await page.goto(`${DECK}?o=${o}&modo=${modo}`);
+  await page.goto(`${DECK}?o=${o}&modo=${modo}${CORTE}`);
   await page.evaluate(() => window.PRONTO);
   return { browser, page, w, h };
 }
@@ -50,8 +58,8 @@ async function pdf(o, saida) {
   console.log('PDF', saida, (statSync(saida).size / 1e6).toFixed(1), 'MB');
 }
 
-async function tempos(saida) {
-  const { browser, page } = await abre('h', 'video', 1);
+async function tempos(saida, o = 'h') {
+  const { browser, page } = await abre(o, 'video', 1);
   const tl = await page.evaluate(() => ({ slides: window.TIMELINE, duracao: window.DURACAO }));
   writeFileSync(saida, JSON.stringify(tl, null, 2));
   await browser.close();
@@ -92,10 +100,10 @@ async function video(o, escala, fps, saida, audio, { crf = 18, maxMb = 0 } = {})
   console.log('vídeo', saida, `${W}x${H}`, (statSync(saida).size / 1e6).toFixed(1), 'MB');
 }
 
-const [cmd, ...a] = process.argv.slice(2);
+const [cmd, ...a] = ARGS;
 const flag = (n, d) => { const k = a.indexOf(n); return k >= 0 ? +a[k + 1] : d; };
 if (cmd === 'previa') await previa(a[0], a[1]);
 else if (cmd === 'pdf') await pdf(a[0], a[1]);
-else if (cmd === 'tempos') await tempos(a[0]);
+else if (cmd === 'tempos') await tempos(a[0], a[1] || 'h');
 else if (cmd === 'video') await video(a[0], +a[1], +a[2], a[3], a[4] && !a[4].startsWith('--') ? a[4] : null, { crf: flag('--crf', 18), maxMb: flag('--max-mb', 0) });
 else { console.error('comando desconhecido'); process.exit(1); }

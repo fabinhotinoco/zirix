@@ -83,7 +83,13 @@
       "tipo": "cta",
       "inicio": 38.88,
       "fim": 44.64
+    },
+    {
+      "i": 14,
+      "tipo": "logo",
+      "inicio": 44.64,
+      "fim": 48.48
     }
   ],
-  "duracao": 45.6
+  "duracao": 49.44
 }

@@ -1,0 +1,89 @@
+{
+  "slides": [
+    {
+      "i": 0,
+      "tipo": "capa",
+      "inicio": 0,
+      "fim": 3.84
+    },
+    {
+      "i": 1,
+      "tipo": "cenario",
+      "inicio": 3.84,
+      "fim": 8.64
+    },
+    {
+      "i": 2,
+      "tipo": "terminal",
+      "inicio": 8.64,
+      "fim": 12.96
+    },
+    {
+      "i": 3,
+      "tipo": "operacao",
+      "inicio": 12.96,
+      "fim": 17.28
+    },
+    {
+      "i": 4,
+      "tipo": "mapa",
+      "inicio": 17.28,
+      "fim": 21.6
+    },
+    {
+      "i": 5,
+      "tipo": "alertas",
+      "inicio": 21.6,
+      "fim": 25.92
+    },
+    {
+      "i": 6,
+      "tipo": "quebra",
+      "inicio": 25.92,
+      "fim": 29.76
+    },
+    {
+      "i": 7,
+      "tipo": "passageiros",
+      "inicio": 29.76,
+      "fim": 34.08
+    },
+    {
+      "i": 8,
+      "tipo": "calor",
+      "inicio": 34.08,
+      "fim": 38.4
+    },
+    {
+      "i": 9,
+      "tipo": "blackbox",
+      "inicio": 38.4,
+      "fim": 42.72
+    },
+    {
+      "i": 10,
+      "tipo": "instrutor",
+      "inicio": 42.72,
+      "fim": 47.04
+    },
+    {
+      "i": 11,
+      "tipo": "motorista",
+      "inicio": 47.04,
+      "fim": 50.88
+    },
+    {
+      "i": 12,
+      "tipo": "cta",
+      "inicio": 50.88,
+      "fim": 56.64
+    },
+    {
+      "i": 13,
+      "tipo": "logo",
+      "inicio": 56.64,
+      "fim": 60.48
+    }
+  ],
+  "duracao": 61.44
+}
