@@ -76,8 +76,14 @@ python3 musica.py /tmp/t15.json /tmp/t15_raw.wav   # + loudnorm como acima
 node render.mjs video v 2 30 ../entregas/ZXtrack_Video_15s_Celular_4K.mp4 /tmp/t15.wav --corte 15
 ```
 
-O logo animado usa as camadas em `fonte/assets/logo/`, geradas por
-`python3 camadas_logo.py assets/zxtrack_logo_hd.png assets/logo zxtrack`.
+O logo (capa e fecho animado) vem do SVG oficial `marca/logos/zxtrack/zxtrack.svg`, renderizado
+em branco sólido a 3112×1024 (`assets/zxtrack_logo_oficial.png`) e separado em camadas em
+`fonte/assets/logo/`. As ondas usam a paleta aprovada (vermelho oficial Zirix em tons sólidos para fundo escuro):
+interna `#ec4a42`, meio `#d03530`, externa `#a32823`.
+
+```bash
+python3 -I camadas_logo.py assets/zxtrack_logo_oficial.png assets/logo zxtrack "#ec4a42,#d03530,#a32823"
+```
 
 O texto e a duração de cada slide estão na lista `SLIDES` em `deck.html`. As durações são múltiplos
 da batida (125 BPM), então os cortes caem no tempo da música; se mudar durações, rode `tempos` e a
