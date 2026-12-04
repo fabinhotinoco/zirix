@@ -108,5 +108,17 @@ da família ZX (`marca/logos/zxits/ZXits_familia-*`, com ondas em 100 / 66 / 33 
 ainda traz o logo antigo: `troca_logo.py` o substitui na capa e no cartão de contato. O fecho
 animado usa o vetor `assets/zxits_logo.svg`, embutido em `video.html`.
 
+Decks comerciais do ZXits com o logo da família em `zxits/entregas/decks/`
+(PDFs WhatsApp, e-mail, e-mail leve, Treinamento e o PPTX com vídeo). Nos PDFs a troca é
+vetorial (`troca_logo_pdf.py`: substitui só o bloco do logo, o resto da página fica intacto):
+
+```bash
+cd zxits/fonte
+python3 -I troca_logo_pdf.py ../../marca/logos/zxits/ZXits_familia-branco.svg ../entregas/decks <pdfs...>
+```
+
+No PPTX (slides em imagem), os slides 1 e 22 recebem a área do logo renderizada do PDF de
+e-mail já corrigido; o vídeo embutido e os demais slides não mudam.
+
 Se o deck mudar, gere o PDF de novo com as mesmas 13 páginas (ou ajuste `ROTEIRO` em
 `video.html`, que define a duração de cada página em batidas).
