@@ -95,6 +95,7 @@ O vídeo do ZXits anima as 13 páginas do deck de WhatsApp (`zxits/base/`), sem 
 cd zxits/fonte
 pdftoppm -r 192 -png ../base/deck-atual/ZXits_Comercial_Operadores_2026-11_WhatsApp.pdf /tmp/zxits/p   # 2160x3840
 python3 segmenta.py /tmp/zxits paginas
+python3 troca_logo.py paginas ../../marca/logos/zxits   # logo antigo → padrão da família ZX
 node ../../zxtrack/fonte/render.mjs tempos tempos.json v --deck video.html
 python3 ../../zxtrack/fonte/musica.py tempos.json /tmp/zxits_raw.wav
 ffmpeg -i /tmp/zxits_raw.wav -af loudnorm=I=-14:TP=-1.0:LRA=9 -ar 48000 /tmp/zxits.wav
@@ -102,8 +103,10 @@ node ../../zxtrack/fonte/render.mjs video v 2 30 ../entregas/ZXits_Video_Celular
 node ../../zxtrack/fonte/render.mjs video v 1 30 ../entregas/ZXits_Video_WhatsApp_1080p.mp4 /tmp/zxits.wav --max-mb 15 --deck video.html
 ```
 
-Versão de 15 s: os mesmos comandos com `--corte 15`. O logo ZXits do fecho é vetor
-(`assets/zxits_logo.svg`, extraído do PDF) e está embutido em `video.html`.
+Versão de 15 s: os mesmos comandos com `--corte 15`. O ZXits usa o logo no padrão
+da família ZX (`marca/logos/zxits/ZXits_familia-*`, com ondas em 100 / 66 / 33 %). O deck em PDF
+ainda traz o logo antigo: `troca_logo.py` o substitui na capa e no cartão de contato. O fecho
+animado usa o vetor `assets/zxits_logo.svg`, embutido em `video.html`.
 
 Se o deck mudar, gere o PDF de novo com as mesmas 13 páginas (ou ajuste `ROTEIRO` em
 `video.html`, que define a duração de cada página em batidas).
