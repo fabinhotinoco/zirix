@@ -28,3 +28,14 @@ Versões úteis, se existirem:
 - Manual de marca (cores, fontes, área de proteção) em PDF.
 
 Nome sugerido: `<marca>_<versao>.<ext>`, ex.: `zxits_branco.svg`.
+
+## ZXits: duas versões
+
+| Arquivos | O que é |
+|---|---|
+| `zxits/ZXits_logo-{vermelho,branco,preto}` | Logo em uso nos decks atuais. As três ondas têm a mesma intensidade. |
+| `zxits/ZXits_familia-{vermelho,branco,preto}` | ZXits no padrão da família ZX, com ondas em 100 / 66 / 33 %. Montado só com peças dos SVGs oficiais: ondas, ZX e barra do ZXtrack; "i" do ZXmetric; "t" do ZXtrack; "s" do ZXbus. Os PNGs têm 2745×1152 e fundo transparente. |
+
+A versão oficial a usar nas peças novas ainda está em decisão.
+
+**Atenção:** `zirix/zxclean.svg` é, na verdade, o logo do **ZXbus** (idêntico a `zirix/Vector.svg`). O ZXclean correto está em `zxclean/zxclean.svg`.
