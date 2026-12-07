@@ -6,7 +6,7 @@
 <!--
   Fonte única da apresentação ZXtrack (slides em PDF e vídeos).
   Visual: o do deck atual do ZXtrack (base/deck-atual): grafite, cartões
-  escuros, vermelho #d1172f, DM Sans + JetBrains Mono, faixa vermelha no pé.
+  escuros, vermelho oficial Zirix #d03530, DM Sans + JetBrains Mono, faixa vermelha no pé.
 
   Parâmetros de URL:
     ?o=h | v        orientação: 16:9 (1920x1080) ou 9:16 (1080x1920)
@@ -25,7 +25,7 @@
 
 :root{
   --bg:#171c20; --card:#0e1215; --line:#2a3137; --text:#f2f3ee; --muted:#a7aeb1;
-  --red:#d1172f; --red-txt:#ff4a5c; --gold:#e5b53a;
+  --red:#d03530; --red-txt:#f0584f;   /* vermelho oficial Zirix; texto: mesmo tom clareado (contraste 5,1:1 no grafite) */ --gold:#e5b53a;
   --W:1920px; --H:1080px; --pad:120px;
 }
 body.v{ --W:1080px; --H:1920px; --pad:76px; }
@@ -351,7 +351,7 @@ MODELOS.logo = s => {
   return `<div class="inner">
     <div class="marca">${L('onda3', 'onda', 'onda', .62)}${L('onda2', 'onda', 'onda', .5)}${L('onda1', 'onda', 'onda', .38)}
       ${L('zx', '', 'zx', .05)}${L('barra', 'barra', 'barra', .78)}${L('sufixo', '', 'sufixo', .88)}
-      ${PING ? '<svg class="ping" viewBox="0 0 2754 908"><path data-in="ping" data-d="1" fill="none" stroke="#ff5a68" stroke-width="16" stroke-linecap="round"/></svg>' : ''}</div>
+      ${PING ? '<svg class="ping" viewBox="0 0 2754 908"><path data-in="ping" data-d="1" fill="none" stroke="#ec4a42" stroke-width="16" stroke-linecap="round"/></svg>' : ''}</div>
     <div class="lema" data-in="up" data-d="1.25">${s.sufixo}</div>
     <div class="por" data-in="fade" data-d="1.55"><span>uma solução</span><img src="assets/zirix_white.png"></div>
   </div>`;
