@@ -1,0 +1,203 @@
+<title>Manual de Marca Zirix</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* VOICE work: reference document for the team and suppliers
+   IDEA the brand's own sheet: graphite and Zirix red, logos drawn from the official vectors
+   PICTURE the whole ZX family on a graphite field, every logo live from its SVG
+   COLOUR white / graphite #171c20 ground, Zirix red #d03530 leads, wave tints support
+   TYPE DM Sans (display + text), JetBrains Mono only for codes
+   LAYOUT title + rule summary on top, family band full width; sections in a 1120px column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121619);--ink:light-dark(#121619,#eef0ec);--mut:light-dark(#5b6469,#a7aeb1);--line:light-dark(#e3e6e4,#2a3137);--soft:light-dark(#f4f5f3,#1a1f23);--red:#d03530;--redtxt:light-dark(#c02c27,#f0584f);--gr:#171c20}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.15;letter-spacing:-.015em;margin:0 0 8px}
+h3{font-size:18px;margin:0 0 4px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:19px;color:var(--mut);max-width:60ch}
+code,.hex{font-family:'JetBrains Mono',monospace;font-size:14px}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rules li{border-left:3px solid var(--red);padding-left:14px}
+.fam{background:radial-gradient(ellipse at 50% 30%,#232a30 0%,var(--gr) 70%);color:#eef0ec}
+.famgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px) clamp(20px,4vw,56px);align-items:center}
+.famgrid .z{grid-column:1/-1;max-width:420px;margin:0 auto 8px;width:100%}
+.famgrid figure{margin:0}
+.famgrid figcaption{font-size:14px;color:#a7aeb1;margin-top:8px}
+svg.lg{display:block;width:100%;height:auto}
+section{border-top:1px solid var(--line)}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:18px}
+.chip{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.chip i{display:block;height:86px}
+.chip div{padding:10px 12px 12px}
+.chip b{display:block;font-size:15px}
+.chip span{display:block;font-size:13px;color:var(--mut)}
+.bgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px}
+.tile{border-radius:14px;padding:30px 24px 18px;border:1px solid var(--line)}
+.tile svg{max-width:280px;margin:0 auto 18px}
+.tile b{display:block;font-size:15px}
+.tile span{font-size:13px;opacity:.8}
+.scroll{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td .dot{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line)}
+.ok{color:#1f8a4c;font-weight:600}.no{color:var(--redtxt);font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start;margin-top:18px}
+.clear{background:var(--soft);border-radius:14px;padding:24px}
+.wrong{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px}
+.wrong figure{margin:0;border-radius:12px;padding:22px 18px 12px;position:relative}
+.wrong figure::after{content:'';position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 2px #fff;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M7 7l8 8M15 7l-8 8' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.wrong figcaption{font-size:14px;margin-top:12px}
+.type{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}
+.type>div{border:1px solid var(--line);border-radius:12px;padding:18px}
+.big{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.note{font-size:14px;color:var(--mut)}
+ol.steps{padding-left:20px;margin:12px 0 0}ol.steps li{margin-bottom:8px}
+@media(max-width:760px){.top,.two{grid-template-columns:minmax(0,1fr)}.famgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 5px}}
+</style>
+
+<header class="band"><div class="wrap top">
+  <div>
+    <h1>Manual de marca Zirix</h1>
+    <p class="lead">Um vermelho, uma regra para as ondas e um desenho de logo para a Zirix e os seis produtos ZX. Vale para apresentações, vídeos, impressos, sites e materiais de parceiros.</p>
+    <p class="note">Versão 1.0 · dezembro de 2026 · vetores oficiais em <code>marca/logos/</code></p>
+  </div>
+  <ul class="rules">
+    <li><b>Vermelho Zirix <span class="hex">#D03530</span></b> é a única cor de marca. O vermelho antigo <span class="hex">#D1172F</span> sai de uso.</li>
+    <li><b>Ondas em degradê:</b> a interna é sempre a mais forte e a externa, a mais suave.</li>
+    <li><b>Sempre o vetor oficial.</b> Nada redesenhado, esticado ou recolorido fora das regras abaixo.</li>
+  </ul>
+</div></header>
+
+<div class="band fam"><div class="wrap famgrid" id="familia"></div></div>
+
+<section class="band"><div class="wrap">
+  <h2>Cores: o vermelho lidera, o grafite sustenta</h2>
+  <p>Use o vermelho em destaques, botões, faixas e no logo. Fundos de apresentação e vídeo são grafite (ZXtrack, institucional) ou vinho (ZXits). O branco é o fundo de documentos e do site.</p>
+  <div class="sw" id="cores"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Ondas: a cor muda com o fundo, a hierarquia não</h2>
+  <p>As três ondas representam o sinal saindo do veículo. Em qualquer fundo, a onda interna é a mais intensa e a externa, a mais discreta. As letras ficam em uma cor só.</p>
+  <div class="bgs" id="fundos"></div>
+  <p class="note" style="margin-top:14px">No fundo grafite, as ondas usam três tons sólidos do mesmo vermelho. A transparência de 66 % e 33 % escurece demais sobre o grafite e apaga a onda externa.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Qual arquivo usar em cada caso</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Versão</th><th>Fundo</th><th>Usar em</th></tr></thead>
+    <tbody>
+      <tr><td><b>Colorida</b> (letras e ondas vermelhas)</td><td>Branco ou muito claro</td><td>Documentos, propostas, site, assinatura de e-mail, impressos em cor</td></tr>
+      <tr><td><b>Branca</b> (ondas 100 / 66 / 33 %)</td><td>Vermelho Zirix, vinho, foto escura</td><td>Capas e fechos em vermelho, vídeos do ZXits, redes sociais</td></tr>
+      <tr><td><b>Grafite</b> (letras brancas, ondas sólidas)</td><td>Grafite <span class="hex">#171C20</span></td><td>Decks e vídeos do ZXtrack, telas do sistema</td></tr>
+      <tr><td><b>Preta</b></td><td>Branco, impressão em uma cor</td><td>Fax, carimbo, documentos em preto e branco, gravação a laser</td></tr>
+      <tr><td><b>Símbolo</b> (só as ondas)</td><td>Quadrado branco ou vermelho</td><td>Ícone de app, avatar, favicon. Nunca substitui o logo completo em peças comerciais</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Respiro e tamanho mínimo</h2>
+  <div class="two">
+    <div class="clear" id="respiro"></div>
+    <div>
+      <p><b>Área de proteção:</b> deixe livre em volta do logo um espaço igual à metade da altura das letras ZX (<i>x</i>/2). Nenhum texto, borda ou imagem entra nessa área.</p>
+      <p><b>Tamanho mínimo:</b> 24 px de altura em tela e 8 mm impresso. Abaixo disso, use só o símbolo.</p>
+      <p><b>Posição:</b> nas capas, alinhado à margem esquerda e no topo. Nos fechos de vídeo, centralizado, com o lema abaixo e "uma solução Zirix" no rodapé.</p>
+      <p class="note">O respiro e o tamanho mínimo são recomendações técnicas deste manual e podem ser ajustados pela direção de arte.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Contraste: os pares de texto passam em AA, e dois usos ficam restritos</h2>
+  <p>A referência é a WCAG: 4,5:1 para texto normal e 3:1 para títulos e elementos gráficos.</p>
+  <div class="scroll"><table class="stack" id="contraste"></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Tipografia: hoje são dois pares, o ideal é um</h2>
+  <p>O ZXtrack usa DM Sans com JetBrains Mono; o ZXits usa Poppins com Space Mono. Recomendação (opinião técnica): unificar todas as peças novas em <b>DM Sans</b> para títulos e texto e <b>JetBrains Mono</b> só para rótulos, dados e códigos. As duas são gratuitas (Google Fonts) e legíveis em telas pequenas.</p>
+  <div class="type">
+    <div><div class="big">Uma plataforma para toda a sua frota.</div><p class="note" style="margin-top:10px">DM Sans 700 · títulos de 32 a 56 px, entrelinha 1,05</p></div>
+    <div><p style="font-size:17px">Rastreamento, telemetria e vídeo com IA em um só lugar, com dados que a sua operação usa todos os dias.</p><p class="note">DM Sans 400 · texto de 16 a 18 px</p></div>
+    <div><p style="font-family:'JetBrains Mono',monospace;font-size:15px;letter-spacing:.06em">RASTREAMENTO · TELEMETRIA · VÍDEO COM IA</p><p class="note">JetBrains Mono · lemas curtos e rótulos</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Vídeos e apresentações: todos terminam com o logo</h2>
+  <ol class="steps">
+    <li>Toda peça termina com o logo do produto animado e "uma solução Zirix" abaixo.</li>
+    <li>A animação segue esta ordem: o ZX aparece, as ondas saem de dentro para fora, a barra sobe e o nome do produto entra. As ondas pulsam no tempo da música. Sem anel de radar.</li>
+    <li>Cada produto tem versão completa (45 a 60 s) e versão curta de 15 s, em 4K para celular, 4K para desktop e 1080p para WhatsApp.</li>
+    <li>A trilha padrão é a Tech Pulse (125 BPM), e os cortes caem no tempo da música.</li>
+  </ol>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Usos que não são permitidos</h2>
+  <div class="wrong" id="erros"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Arquivos oficiais</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Marca</th><th>Pasta</th><th>Versões</th></tr></thead>
+    <tbody>
+      <tr><td>Zirix</td><td><code>marca/logos/zirix/</code></td><td>zirix.svg (colorido), zirix-white.svg, símbolos em fundo branco e vermelho</td></tr>
+      <tr><td>ZXtrack</td><td><code>marca/logos/zxtrack/</code></td><td>zxtrack.svg (colorido); branco e grafite gerados nas peças</td></tr>
+      <tr><td>ZXits</td><td><code>marca/logos/zxits/</code></td><td>ZXits_familia-vermelho, -branco, -preto (SVG e PNG). Os arquivos ZXits_logo-* são a versão antiga</td></tr>
+      <tr><td>ZXbus · ZXvideo · ZXmetric · ZXclean</td><td><code>marca/logos/&lt;produto&gt;/</code></td><td>SVG colorido, PNG e JPG</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:14px">Atenção: <code>zirix/zxclean.svg</code> é, na verdade, o logo do ZXbus. O ZXclean correto está em <code>zxclean/zxclean.svg</code>.</p>
+</div></section>
+
+<script src="logos.js"></script>
+<script>
+{
+const R='#d03530';
+const OF={w:[R,'#e37573','#ed9b9a'],o:[1,.66,.33],l:R};
+const BR={w:['#fff','#fff','#fff'],o:[1,.66,.33],l:'#fff'};
+const GR={w:['#ec4a42',R,'#a32823'],o:[1,1,1],l:'#fff'};
+const PT={w:['#020f13','#020f13','#020f13'],o:[1,.66,.33],l:'#020f13'};
+const logo=(k,c,extra='')=>{const L=window.LOGOS&&LOGOS[k];if(!L)return'';
+  return `<svg class="lg" viewBox="${L.vb}" role="img" aria-label="${k}"${extra}>`+L.p.map((p,i)=>{const w=i<3;
+  return `<path d="${p[0]}"${p[1]?` transform="${p[1]}"`:''} fill="${w?c.w[i]:c.l}" fill-opacity="${w?c.o[i]:1}"/>`}).join('')+'</svg>'};
+const $=id=>document.getElementById(id);
+const nomes=[['zxtrack','ZXtrack · rastreamento e telemetria'],['zxits','ZXits · operação de ônibus'],['zxbus','ZXbus · bilhetagem e transporte'],['zxvideo','ZXvideo · vídeo com IA'],['zxmetric','ZXmetric · indicadores'],['zxclean','ZXclean']];
+$('familia').innerHTML=`<figure class="z">${logo('zirix',GR)}</figure>`+nomes.map(([k,n])=>`<figure>${logo(k,GR)}<figcaption>${n}</figcaption></figure>`).join('');
+const cores=[['#d03530','Vermelho Zirix','Cor da marca: logo, destaques, faixas'],['#f0584f','Vermelho para texto','Texto vermelho sobre fundo escuro'],['#ec4a42','Onda interna','Logo sobre grafite'],['#a32823','Onda externa','Logo sobre grafite'],['#e37573','Onda média','Logo sobre branco (66 %)'],['#ed9b9a','Onda externa','Logo sobre branco (33 %)'],['#171c20','Grafite','Fundo de decks e vídeos'],['#0e1215','Carvão','Cartões sobre o grafite'],['#511210','Vinho ZXits','Fundo das peças do ZXits'],['#020f13','Preto Zirix','Logo em uma cor'],['#ffffff','Branco','Fundo de documentos e site']];
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)).join(' ');
+$('cores').innerHTML=cores.map(([h,n,u])=>`<div class="chip"><i style="background:${h}"></i><div><b>${n}</b><span class="hex">${h.toUpperCase()} · RGB ${rgb(h)}</span><span>${u}</span></div></div>`).join('');
+const fundos=[['#ffffff','#121619',OF,'Fundo branco','Ondas #D03530 com 100 / 66 / 33 % (arquivo oficial)'],[R,'#fff',BR,'Fundo vermelho Zirix','Tudo branco, ondas com 100 / 66 / 33 %'],['#171c20','#eef0ec',GR,'Fundo grafite','Ondas sólidas #EC4A42 / #D03530 / #A32823'],['#511210','#eef0ec',BR,'Fundo vinho (ZXits)','Tudo branco, ondas com 100 / 66 / 33 %'],['#ffffff','#121619',PT,'Uma cor','Preto #020F13, ondas com 100 / 66 / 33 %']];
+$('fundos').innerHTML=fundos.map(([bg,ink,c,t,d])=>`<div class="tile" style="background:${bg};color:${ink}">${logo('zxtrack',c)}<b>${t}</b><span>${d}</span></div>`).join('');
+/* área de proteção: x = altura das letras ZX (52.3 a 127.8 no viewBox de 128) */
+const vb=LOGOS.zxtrack.vb.split(' ').map(Number),x=75.5,m=x/2,W=vb[2]+2*m,H=vb[3]+2*m;
+$('respiro').innerHTML=`<svg class="lg" viewBox="${-m} ${-m} ${W} ${H}" aria-label="área de proteção">
+<rect x="${-m}" y="${-m}" width="${W}" height="${H}" fill="none" stroke="${R}" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="0" y="0" width="${vb[2]}" height="${vb[3]}" fill="none" stroke="#8a9296" stroke-width=".6"/>
+<g>${logo('zxtrack',OF).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>
+<line x1="${vb[2]+6}" y1="52.3" x2="${vb[2]+6}" y2="127.8" stroke="${R}" stroke-width="1.2"/>
+<text x="${vb[2]+10}" y="95" font-size="13" fill="${R}" font-family="DM Sans">x</text>
+<text x="${-m+4}" y="${-m/2+4}" font-size="12" fill="${R}" font-family="DM Sans">x/2</text></svg>`;
+const L=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const cr=(a,b)=>{const x=L(a),y=L(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const pares=[['#ffffff',R,'Texto branco em botão ou faixa vermelha',4.5],['#d03530','#ffffff','Vermelho em fundo branco (títulos, links)',4.5],['#f0584f','#171c20','Texto vermelho no grafite',4.5],['#ffffff','#171c20','Texto no grafite',4.5],['#a7aeb1','#171c20','Texto secundário no grafite',4.5],['#ffaa9f','#511210','Lema e rótulos no vinho (ZXits)',4.5],['#d03530','#171c20','Vermelho no grafite: só gráficos e títulos grandes',3],['#d03530','#511210','Vermelho sobre vinho: evitar',3]];
+$('contraste').innerHTML='<thead><tr><th>Texto</th><th>Fundo</th><th>Uso</th><th>Contraste</th><th>Resultado</th></tr></thead><tbody>'+pares.map(([f,b,u,min])=>{const r=cr(f,b),ok=r>=min;
+  return `<tr><td data-l="Texto"><span class="dot" style="background:${f}"></span><span class="hex">${f.toUpperCase()}</span></td><td data-l="Fundo"><span class="dot" style="background:${b}"></span><span class="hex">${b.toUpperCase()}</span></td><td data-l="Uso">${u}</td><td data-l="Contraste" style="white-space:nowrap">${r.toFixed(2).replace('.',',')}:1</td><td data-l="Resultado" class="${ok?'ok':'no'}">${ok?(min===3?'OK, só grande':'AA'):'Reprovado'}</td></tr>`}).join('')+'</tbody>';
+const erros=[['#ffffff',logo('zxits',{w:[R,R,R],o:[1,1,1],l:R}),'Ondas iguais, sem degradê (versão antiga do ZXits)'],['#171c20',logo('zxtrack',{w:['#a32823',R,'#ec4a42'],o:[1,1,1],l:'#fff'}),'Hierarquia invertida: a onda externa mais forte'],['#ffffff',logo('zxtrack',{w:['#d1172f','#d1172f','#d1172f'],o:[1,.66,.33],l:'#d1172f'}),'Vermelho antigo #D1172F'],['#ffffff',logo('zxtrack',OF,' style="transform:scaleX(1.35);transform-origin:left"'),'Logo esticado ou distorcido'],['#171c20',logo('zxtrack',{w:[R,R,R],o:[1,.66,.33],l:'#fff'}),'Ondas transparentes sobre o grafite: a externa some'],['#d03530',logo('zxtrack',OF),'Logo vermelho sobre o vermelho']];
+$('erros').innerHTML=erros.map(([bg,s,t])=>`<figure style="background:${bg};border:1px solid var(--line);color:${bg==='#ffffff'?'#121619':'#eef0ec'};overflow:hidden">${s}<figcaption>${t}</figcaption></figure>`).join('');
+}
+</script>

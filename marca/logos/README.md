@@ -1,5 +1,7 @@
 # Logos oficiais
 
+> Regras de uso de cor, ondas e versões: veja o [manual de marca](../manual/).
+
 Uma pasta por marca. Todas as apresentações e vídeos usam os logos daqui
 (o fecho animado de cada vídeo é montado a partir deles).
 
