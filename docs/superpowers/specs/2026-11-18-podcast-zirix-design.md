@@ -71,6 +71,11 @@ de produto.
 
 ### Calendário de implantação e lançamento (decisão do Fabio: calendário B)
 
+> **Atualização de 09/12/2026 (decisão do Fabio):** o piloto e o lançamento
+> foram **reagendados, ainda sem data**. Antes deles acontece um **workshop
+> interno** com os funcionários da Zirix sobre o ZXtrack e o ZX ITS. As datas
+> abaixo ficam como referência até a nova data ser definida.
+
 | Período | Marco |
 |---|---|
 | 23 a 27/11/2026 | Equipamento chega; número comercial conectado na TalkWork; ingestão, sincronia e transcrição montadas; **gravação de teste** na sexta (27/11) |
