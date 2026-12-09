@@ -1,7 +1,7 @@
 # Workshop interno · ZXtrack e ZX ITS
 
 **Organização:** Fabio Tinoco · **Público:** funcionários da Zirix
-**Data:** a definir · **Duração:** cerca de 3 h 45 min, com intervalo
+**Data:** janeiro de 2027, a confirmar com o Rafael e os palestrantes · **Duração:** cerca de 3 h 45 min, com intervalo
 **Objetivo:** cada funcionário sai sabendo **o que é** cada solução, **para
 quem é**, **o que resolve** e **como falar dela**, com um discurso único.
 
