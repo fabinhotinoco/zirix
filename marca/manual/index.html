@@ -1,19 +1,19 @@
 <title>Manual de Marca Zirix</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap">
 <style>
 /* VOICE work: reference document for the team and suppliers
    IDEA the brand's own sheet: graphite and Zirix red, logos drawn from the official vectors
    PICTURE the whole ZX family on a graphite field, every logo live from its SVG
    COLOUR white / graphite #171c20 ground, Zirix red #d03530 leads, wave tints support
-   TYPE DM Sans (display + text), JetBrains Mono only for codes
+   TYPE Futura PT oficial (site dev2); aqui renderizada com Jost, a alternativa livre que o próprio site usa
    LAYOUT title + rule summary on top, family band full width; sections in a 1120px column */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121619);--ink:light-dark(#121619,#eef0ec);--mut:light-dark(#5b6469,#a7aeb1);--line:light-dark(#e3e6e4,#2a3137);--soft:light-dark(#f4f5f3,#1a1f23);--red:#d03530;--redtxt:light-dark(#c02c27,#f0584f);--gr:#171c20}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Futura PT','Futura',Jost,system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1120px;margin:0 auto}
 h1{font-size:clamp(34px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px}
@@ -21,7 +21,7 @@ h2{font-size:clamp(24px,3vw,30px);line-height:1.15;letter-spacing:-.015em;margin
 h3{font-size:18px;margin:0 0 4px}
 p{margin:0 0 12px;max-width:68ch}
 .lead{font-size:19px;color:var(--mut);max-width:60ch}
-code,.hex{font-family:'JetBrains Mono',monospace;font-size:14px}
+code,.hex{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
 .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
 .rules{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .rules li{border-left:3px solid var(--red);padding-left:14px}
@@ -126,12 +126,12 @@ ol.steps{padding-left:20px;margin:12px 0 0}ol.steps li{margin-bottom:8px}
 </div></section>
 
 <section class="band"><div class="wrap">
-  <h2>Tipografia: hoje são dois pares, o ideal é um</h2>
-  <p>O ZXtrack usa DM Sans com JetBrains Mono; o ZXits usa Poppins com Space Mono. Recomendação (opinião técnica): unificar todas as peças novas em <b>DM Sans</b> para títulos e texto e <b>JetBrains Mono</b> só para rótulos, dados e códigos. As duas são gratuitas (Google Fonts) e legíveis em telas pequenas.</p>
+  <h2>Tipografia: Futura PT</h2>
+  <p>A fonte oficial é a <b>Futura PT</b>, a mesma do site (dev2.zirix.com.br), em uma família só para títulos, texto e rótulos. Onde ela não puder ser usada, a alternativa é a <b>Jost</b>, gratuita e desenhada sobre a Futura. Não há fonte mono na marca: rótulos são Futura em caixa alta com espaçamento largo. Peças antigas em DM Sans, Poppins ou Space Mono migram na próxima revisão. Futura PT é uma fonte paga (ParaType): confirme se a licença da Zirix cobre impressos e vídeos, além do site.</p>
   <div class="type">
-    <div><div class="big">Uma plataforma para toda a sua frota.</div><p class="note" style="margin-top:10px">DM Sans 700 · títulos de 32 a 56 px, entrelinha 1,05</p></div>
-    <div><p style="font-size:17px">Rastreamento, telemetria e vídeo com IA em um só lugar, com dados que a sua operação usa todos os dias.</p><p class="note">DM Sans 400 · texto de 16 a 18 px</p></div>
-    <div><p style="font-family:'JetBrains Mono',monospace;font-size:15px;letter-spacing:.06em">RASTREAMENTO · TELEMETRIA · VÍDEO COM IA</p><p class="note">JetBrains Mono · lemas curtos e rótulos</p></div>
+    <div><div class="big">Uma plataforma para toda a sua frota.</div><p class="note" style="margin-top:10px">Futura PT 700 · títulos de 32 a 56 px, entrelinha 1,05, espaçamento −0,01em</p></div>
+    <div><p style="font-size:17px">Rastreamento, telemetria e vídeo com IA em um só lugar, com dados que a sua operação usa todos os dias.</p><p class="note">Futura PT 400 (Book) · texto de 16 a 18 px</p></div>
+    <div><p style="font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--redtxt)">RASTREAMENTO · TELEMETRIA · VÍDEO COM IA</p><p class="note">Futura PT 600 em caixa alta, espaçamento 0,14 a 0,16em · rótulos e lemas</p></div>
   </div>
 </div></section>
 
@@ -190,8 +190,8 @@ $('respiro').innerHTML=`<svg class="lg" viewBox="${-m} ${-m} ${W} ${H}" aria-lab
 <rect x="0" y="0" width="${vb[2]}" height="${vb[3]}" fill="none" stroke="#8a9296" stroke-width=".6"/>
 <g>${logo('zxtrack',OF).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>
 <line x1="${vb[2]+6}" y1="52.3" x2="${vb[2]+6}" y2="127.8" stroke="${R}" stroke-width="1.2"/>
-<text x="${vb[2]+10}" y="95" font-size="13" fill="${R}" font-family="DM Sans">x</text>
-<text x="${-m+4}" y="${-m/2+4}" font-size="12" fill="${R}" font-family="DM Sans">x/2</text></svg>`;
+<text x="${vb[2]+10}" y="95" font-size="13" fill="${R}" font-family="Jost">x</text>
+<text x="${-m+4}" y="${-m/2+4}" font-size="12" fill="${R}" font-family="Jost">x/2</text></svg>`;
 const L=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 const cr=(a,b)=>{const x=L(a),y=L(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
 const pares=[['#ffffff',R,'Texto branco em botão ou faixa vermelha',4.5],['#d03530','#ffffff','Vermelho em fundo branco (títulos, links)',4.5],['#f0584f','#171c20','Texto vermelho no grafite',4.5],['#ffffff','#171c20','Texto no grafite',4.5],['#a7aeb1','#171c20','Texto secundário no grafite',4.5],['#ffaa9f','#511210','Lema e rótulos no vinho (ZXits)',4.5],['#d03530','#171c20','Vermelho no grafite: só gráficos e títulos grandes',3],['#d03530','#511210','Vermelho sobre vinho: evitar',3]];

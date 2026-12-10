@@ -11,6 +11,7 @@ Resumo das regras:
   - Fundo vermelho ou vinho: branco com 100 / 66 / 33 %.
   - Fundo grafite: tons sólidos `#EC4A42` / `#D03530` / `#A32823`.
 - Texto vermelho sobre fundo escuro: `#F0584F` (5,1:1).
+- Tipografia: Futura PT (oficial, a mesma do site dev2.zirix.com.br) em uma família só; alternativa livre: Jost. Sem fonte mono; rótulos em caixa alta com espaçamento 0,14–0,16em.
 - Toda peça termina com o logo animado e "uma solução Zirix".
 
 Para atualizar o PDF depois de editar o HTML, use o Chromium headless e imprima em A4 com fundos.
