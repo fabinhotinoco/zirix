@@ -80,6 +80,11 @@ ol.steps{padding-left:20px;margin:12px 0 0}ol.steps li{margin-bottom:8px}
 <div class="band fam"><div class="wrap famgrid" id="familia"></div></div>
 
 <section class="band"><div class="wrap">
+  <h2>Arquitetura: o ZXits reúne os produtos</h2>
+  <p><b>ZXits</b> é o ecossistema: ZXtrack, ZXbus, ZXvideo e ZXmetric numa conta, um cadastro e um suporte. Tem duas edições para ônibus: <b>ZXits</b> (transporte urbano com obrigação de ITS) e <b>ZXits Essencial</b> (fretamento, intermunicipal, interestadual e escolar). O <b>ZXtrack</b> é a base de frotas; <b>ZXvideo</b> e <b>ZXmetric</b> são módulos dele e não têm apresentação própria. O <b>ZXbus</b> atende só os consórcios do Rio. O <b>ZXclean</b> é a solução para coleta de resíduos: ZXtrack, ZXmetric e ZXvideo com algoritmo na câmera traseira do caminhão. Acima de tudo está a marca <b>Zirix</b>, que assina cada peça ("uma solução Zirix").</p>
+</div></section>
+
+<section class="band"><div class="wrap">
   <h2>Cores: o vermelho lidera, o grafite sustenta</h2>
   <p>Use o vermelho em destaques, botões, faixas e no logo. Fundos de apresentação e vídeo são grafite (ZXtrack, institucional) ou vinho (ZXits). O branco é o fundo de documentos e do site.</p>
   <div class="sw" id="cores"></div>
@@ -176,7 +181,7 @@ const logo=(k,c,extra='')=>{const L=window.LOGOS&&LOGOS[k];if(!L)return'';
   return `<svg class="lg" viewBox="${L.vb}" role="img" aria-label="${k}"${extra}>`+L.p.map((p,i)=>{const w=i<3;
   return `<path d="${p[0]}"${p[1]?` transform="${p[1]}"`:''} fill="${w?c.w[i]:c.l}" fill-opacity="${w?c.o[i]:1}"/>`}).join('')+'</svg>'};
 const $=id=>document.getElementById(id);
-const nomes=[['zxtrack','ZXtrack · rastreamento e telemetria'],['zxits','ZXits · operação de ônibus'],['zxbus','ZXbus · bilhetagem e transporte'],['zxvideo','ZXvideo · vídeo com IA'],['zxmetric','ZXmetric · indicadores'],['zxclean','ZXclean']];
+const nomes=[['zxits','ZXits · o ecossistema'],['zxtrack','ZXtrack · base de frotas'],['zxbus','ZXbus · ônibus urbano (consórcios do Rio)'],['zxvideo','ZXvideo · vídeo com IA'],['zxmetric','ZXmetric · telemetria CAN'],['zxclean','ZXclean · coleta de resíduos']];
 $('familia').innerHTML=`<figure class="z">${logo('zirix',GR)}</figure>`+nomes.map(([k,n])=>`<figure>${logo(k,GR)}<figcaption>${n}</figcaption></figure>`).join('');
 const cores=[['#d03530','Vermelho Zirix','Cor da marca: logo, destaques, faixas'],['#f0584f','Vermelho para texto','Texto vermelho sobre fundo escuro'],['#ec4a42','Onda interna','Logo sobre grafite'],['#a32823','Onda externa','Logo sobre grafite'],['#e37573','Onda média','Logo sobre branco (66 %)'],['#ed9b9a','Onda externa','Logo sobre branco (33 %)'],['#171c20','Grafite','Fundo de decks e vídeos'],['#0e1215','Carvão','Cartões sobre o grafite'],['#511210','Vinho ZXits','Fundo das peças do ZXits'],['#020f13','Preto Zirix','Logo em uma cor'],['#ffffff','Branco','Fundo de documentos e site']];
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)).join(' ');

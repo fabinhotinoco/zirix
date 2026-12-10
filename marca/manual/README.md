@@ -5,6 +5,7 @@
   Os logos são desenhados a partir dos vetores oficiais (`logos.js`, gerado de `marca/logos/`).
 
 Resumo das regras:
+- Arquitetura: ZXits é o ecossistema (ZXtrack + ZXbus + ZXvideo + ZXmetric), em duas edições para ônibus: ZXits e ZXits Essencial. ZXvideo e ZXmetric são módulos do ZXtrack. ZXbus atende só os consórcios do Rio. ZXclean = ZXtrack + ZXmetric + ZXvideo com algoritmo na câmera traseira (coleta de resíduos).
 - Única cor de marca: vermelho Zirix `#D03530`. O `#D1172F` antigo saiu de uso.
 - Ondas: a interna é sempre a mais forte.
   - Fundo branco: `#D03530` com 100 / 66 / 33 %.

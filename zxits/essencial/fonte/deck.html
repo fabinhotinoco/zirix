@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ZXits Essencial · Apresentação comercial</title>
+<!--
+  Fonte única da apresentação ZXits Essencial (slides em PDF e vídeos).
+  Edição do ZXits para fretamento, intermunicipal e rodoviário (sem obrigação de ITS urbano).
+
+  Visual: família ZXits (vinho #511210 + papel claro), vermelho oficial Zirix #D03530,
+  tipografia Jost (alternativa livre da Futura PT oficial; ver marca/manual).
+  Mesmo motor do deck ZXtrack: render(t) determinístico, tempos em batidas de 125 BPM.
+
+  Parâmetros de URL:
+    ?o=h | v        orientação: 16:9 (1920x1080) ou 9:16 (1080x1920)
+    &modo=pdf       páginas em fluxo, estado final (exportar PDF)
+    &modo=video     palco único; window.render(t) desenha o instante t (s)
+    &corte=15       versão curta (~15 s) para anúncios e Status
+-->
+<style>
+@font-face{font-family:'Jost';font-weight:400;src:url(fonts/jost-latin-400-normal.woff2) format('woff2'),url(fonts/jost-latin-ext-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-weight:500;src:url(fonts/jost-latin-500-normal.woff2) format('woff2'),url(fonts/jost-latin-ext-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-weight:600;src:url(fonts/jost-latin-600-normal.woff2) format('woff2'),url(fonts/jost-latin-ext-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-weight:700;src:url(fonts/jost-latin-700-normal.woff2) format('woff2'),url(fonts/jost-latin-ext-700-normal.woff2) format('woff2')}
+
+:root{
+  /* claro (padrão): papel quente do site, tinta quase preta */
+  --bg:#fbf8f7; --card:#ffffff; --line:#eadfdc; --text:#201412; --muted:#6b5a57; --acc:#d03530;
+  /* vinho ZXits */
+  --wine:#511210; --wine-2:#3e0d0c; --wine-line:rgba(255,255,255,.13);
+  --red:#d03530;
+  --W:1920px; --H:1080px; --pad:120px;
+}
+body.v{ --W:1080px; --H:1920px; --pad:76px; }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000}
+body{font-family:'Jost',sans-serif;color:var(--text);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+
+.slide{position:relative;width:var(--W);height:var(--H);overflow:hidden;background:var(--bg);color:var(--text)}
+.slide.dark{--bg:var(--wine);--card:var(--wine-2);--line:var(--wine-line);--text:#fff6f4;--muted:#e8c4bf;--acc:#ff9a90}
+.slide.red{--bg:var(--red);--card:#fff;--line:transparent;--text:#fff;--muted:rgba(255,255,255,.82);--acc:#fff}
+@page{margin:0}
+body.modo-pdf{display:flex;flex-direction:column}
+body.modo-pdf .slide{flex:none;page-break-after:always;break-after:page;break-inside:avoid}
+body.modo-pdf .slide:last-of-type{page-break-after:auto;break-after:auto}
+body.modo-video .slide{position:absolute;left:0;top:0;visibility:hidden}
+
+/* ---------- tipografia ---------- */
+.eyebrow{font-weight:600;font-size:23px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);display:flex;align-items:center;gap:18px}
+.eyebrow::before{content:'';width:44px;height:2px;background:currentColor}
+.title{font-weight:600;font-size:70px;line-height:1.06;letter-spacing:-.012em;margin-top:22px}
+.title .w{display:inline-block;white-space:pre}
+.lead{font-size:31px;line-height:1.45;color:var(--muted)}
+.foot{position:absolute;left:var(--pad);right:var(--pad);bottom:46px;display:flex;justify-content:space-between;font-weight:500;font-size:19px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;opacity:.85}
+.tag{font-weight:600;font-size:17px;letter-spacing:.12em;color:var(--acc);border:2px solid currentColor;border-radius:999px;padding:3px 14px 2px;margin-left:8px}
+.inner{position:absolute;left:var(--pad);right:var(--pad);top:100px;bottom:120px;display:flex;flex-direction:column}
+
+/* ---------- cartões ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:36px 40px}
+.slide:not(.dark):not(.red) .card{box-shadow:0 1px 2px rgba(80,30,20,.05),0 14px 34px -18px rgba(90,30,20,.22)}
+.card h3{font-weight:600;font-size:35px;letter-spacing:-.005em}
+.card p{font-size:26px;line-height:1.45;color:var(--muted);margin-top:10px}
+.ico{flex:none;width:54px;height:54px;color:var(--acc)}
+.ico svg{width:100%;height:100%}
+.card.ic{display:flex;gap:28px;align-items:flex-start}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
+.center .inner{justify-content:center}
+.center .title{font-size:76px}
+.center .card{padding:42px 46px}
+.center .card h3{font-size:38px}
+.center .card p{font-size:28px}
+.note{margin-top:32px;font-size:27px;line-height:1.45;color:var(--muted)}
+.note b{color:var(--acc);font-weight:600}
+
+/* ---------- capa ---------- */
+.cover .rede{position:absolute;inset:0;width:100%;height:100%}
+.cover .inner{justify-content:flex-end;right:auto;width:1060px;bottom:150px}
+.cover .title{font-size:98px;line-height:1.02;margin-top:26px}
+.cover .lead{margin-top:30px;font-size:34px;max-width:820px}
+.cover .lg{position:absolute;left:var(--pad);top:96px;display:flex;align-items:center;gap:30px}
+.cover .lg img{height:96px;display:block}
+.ed{font-weight:600;font-size:26px;letter-spacing:.16em;text-transform:uppercase;color:#fff;border:2px solid rgba(255,255,255,.7);border-radius:999px;padding:8px 24px 6px}
+
+/* ---------- tela da plataforma ---------- */
+.row{display:flex;gap:70px;margin-top:50px;align-items:flex-start;flex:1;min-height:0}
+.frame{flex:none;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 2px 4px rgba(80,30,20,.06),0 40px 80px -30px rgba(90,30,20,.38)}
+.frame img{display:block;width:100%}
+.phone{flex:none;border-radius:34px;overflow:hidden;box-shadow:0 30px 70px -20px rgba(0,0,0,.55)}
+.phone img{display:block;height:100%}
+.media{flex:none;display:flex;gap:28px;align-items:flex-start}
+.points{flex:1;display:flex;flex-direction:column;gap:34px;padding-top:4px}
+.pt{border-left:3px solid var(--red);padding-left:26px}
+.pt b{display:block;font-weight:600;font-size:33px;letter-spacing:-.005em}
+.pt span{display:block;font-size:26px;line-height:1.42;color:var(--muted);margin-top:6px}
+
+/* ---------- regulatório ---------- */
+.lgpd{margin-top:26px;display:flex;gap:22px;align-items:center;border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:16px;padding:24px 32px;font-size:25px;line-height:1.45;color:var(--muted)}
+.lgpd b{color:var(--text);font-weight:600}
+.lgpd svg{flex:none;width:42px;height:42px;color:var(--acc)}
+
+/* ---------- números ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}
+.stat{border-top:2px solid var(--acc);padding-top:30px}
+.stat .n{font-weight:600;font-size:120px;line-height:1;letter-spacing:-.03em}
+.stat .l{font-size:29px;line-height:1.4;color:var(--muted);margin-top:18px}
+
+/* ---------- edições ---------- */
+.eds{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:52px}
+.edc h3{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.edc h3 small{font-weight:500;font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.edc.on{border:2px solid var(--red)}
+.edc .pub{font-size:25px;color:var(--muted);margin-top:8px}
+.edc ul{list-style:none;margin-top:24px;display:flex;flex-direction:column;gap:14px}
+.edc li{font-size:26px;line-height:1.35;padding-left:38px;position:relative}
+.edc li::before{content:'';position:absolute;left:4px;top:.42em;width:16px;height:9px;border-left:3px solid var(--red);border-bottom:3px solid var(--red);transform:rotate(-45deg)}
+.edc li.mais{color:var(--muted)}
+.edc li.mais::before{border-color:var(--muted)}
+.mods{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.mods span{font-weight:600;font-size:21px;letter-spacing:.02em;border:1.5px solid var(--line);border-radius:999px;padding:5px 16px 4px;color:var(--text)}
+.mods span.p{color:var(--muted);font-weight:500}
+body.v .mods span{font-size:24px}
+
+/* ---------- CTA (vermelho) ---------- */
+.cta .inner{flex-direction:row;gap:96px;align-items:center}
+.cta .col{flex:1}
+.cta .title{font-size:86px}
+.steps{flex:1;display:flex;flex-direction:column;gap:20px}
+.step{background:#fff;color:#201412;border-radius:18px;padding:30px 36px;display:flex;gap:26px}
+.step .n{font-weight:600;font-size:30px;color:var(--red)}
+.step h3{font-weight:600;font-size:32px}
+.step p{font-size:24px;color:#6b5a57;margin-top:6px;line-height:1.4}
+.contact{margin-top:48px;border:2px solid rgba(255,255,255,.8);border-radius:18px;padding:26px 34px;display:inline-block}
+.contact small{display:block;font-weight:600;font-size:20px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.contact div{font-weight:600;font-size:40px;margin-top:6px}
+
+/* ---------- logo animado (fecha todo vídeo e PDF) ---------- */
+.slide.final{background:radial-gradient(ellipse at 50% 46%,#6a1a17 0%,var(--wine) 64%)}
+.final .inner{align-items:center;justify-content:center;text-align:center}
+.marca{position:relative;width:980px;aspect-ratio:2.38574}
+.marca img{position:absolute;inset:0;width:100%;height:100%}
+.marca .onda{transform-origin:19.65% 45.94%}   /* centro dos arcos: (60, 58.8) no SVG da família, 305,4x128 */
+.marca .barra{transform-origin:50% 100%}
+.final .ed{margin-top:64px;font-size:30px;padding:10px 30px 8px}
+.final .lema{font-weight:500;font-size:27px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:40px}
+.final .por{display:flex;align-items:center;gap:20px;margin-top:96px;font-size:30px;color:var(--muted)}
+.final .por img{height:62px}
+
+/* ---------- vertical (9:16) ---------- */
+body.v .inner{top:120px;bottom:150px;justify-content:center}
+body.v .eyebrow{font-size:27px}
+body.v .title,body.v .center .title{font-size:88px}
+body.v .grid2,body.v .eds,body.v .stats{grid-template-columns:1fr;gap:22px}
+body.v .card h3,body.v .center .card h3{font-size:42px}
+body.v .card p,body.v .center .card p{font-size:31px}
+body.v .center .card{padding:36px 40px}
+body.v .note{font-size:31px}
+body.v .row{flex-direction:column;gap:56px;margin-top:56px;align-items:stretch;flex:none}
+body.v .frame,body.v .media{align-self:center}
+body.v .points{gap:30px}
+body.v .pt b{font-size:40px}
+body.v .pt span{font-size:31px}
+body.v .lgpd{font-size:28px}
+body.v .stat .n{font-size:110px}
+body.v .stat .l{font-size:32px}
+body.v .stats{gap:40px;margin-top:70px}
+body.v .edc li{font-size:29px}
+body.v .edc .pub{font-size:28px}
+body.v .cover .inner{width:auto;right:var(--pad);bottom:170px;justify-content:flex-end}
+body.v .cover .title{font-size:104px}
+body.v .cover .lead{font-size:38px;max-width:none}
+body.v .cta .inner{flex-direction:column;align-items:stretch;gap:56px;justify-content:center}
+body.v .cta .col{flex:none}
+body.v .cta .title{font-size:96px}
+body.v .step h3{font-size:38px}
+body.v .step p{font-size:29px}
+body.v .contact{margin-top:40px}
+body.v .marca{width:860px}
+body.v .final .lema{font-size:25px;letter-spacing:.1em}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+/* =====================================================================
+   Ritmo: 125 BPM (1 tempo = 0,48 s). Toda troca de slide cai num tempo
+   da música, então as durações são múltiplos de 0,48 s.
+   ===================================================================== */
+const BEAT = 60 / 125;
+const B = n => +(n * BEAT).toFixed(4);
+
+// ícones de traço (24x24), herdam a cor do destaque
+const ICO = {
+  contrato: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+  relogio: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  pessoas: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/>',
+  balanca: '<path d="M12 4v16M7 20h10M5 8h14"/><path d="m5 8-3 6a3 3 0 0 0 6 0L5 8zM19 8l-3 6a3 3 0 0 0 6 0l-3-6z"/>',
+  onibus: '<rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3"/><circle cx="8" cy="14.5" r=".6"/><circle cx="16" cy="14.5" r=".6"/>',
+  rota: '<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>',
+  mapa: '<path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  escola: '<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+  codigo: '<path d="m9 8-5 4 5 4M15 8l5 4-5 4"/>',
+  cartao: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/>',
+  chip: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+  export: '<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',
+  alerta: '<path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.2v.3"/>',
+  escudo: '<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+  volante: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M3.6 10.5h6.2M14.2 10.5h6.2M12 14.2v6.3"/>',
+  lupa: '<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/>',
+};
+const icone = k => `<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</svg></span>`;
+
+/* =====================================================================
+   Conteúdo
+   ===================================================================== */
+const TELA_FOOT = 'Telas reais do ZXits · dados de operação';
+const DIMS = { operacao:[1060,558], previsto:[1060,590], mapa:[1060,602], alertas:[1060,574], contador:[1370,605], telemetria:[1060,590], terminal:[1604,1076] };
+
+const SLIDES = [
+  { tipo:'capa', tema:'dark', dur:B(8) },
+  { tipo:'cards', cls:'center', dur:B(7), eyebrow:'Para quem é',
+    titulo:'Para quem roda ônibus fora do sistema urbano.',
+    cards:[
+      ['contrato','Fretamento contínuo','Transporte de funcionários, com rota, horário e contratante definidos.'],
+      ['mapa','Fretamento eventual e turismo','Viagens sob demanda, com roteiro e lista de passageiros por viagem.'],
+      ['rota','Intermunicipal e interestadual','Linhas entre cidades, sob as regras do órgão estadual ou da ANTT.'],
+      ['escola','Escolar e universitário','Rotas diárias em que pais e instituições cobram horário e segurança.'],
+    ],
+    nota:'O ecossistema ZXits, <b>sem os módulos exclusivos do transporte urbano</b>.' },
+  { tipo:'cards', tema:'dark', cls:'center', dur:B(7), eyebrow:'O desafio',
+    titulo:'Quem contrata cobra prova. Quem fiscaliza também.',
+    cards:[
+      ['contrato','Provar o serviço','O contratante paga por viagem feita, e a contestação chega sem dado para responder.'],
+      ['relogio','Horário e rota','Atraso e desvio aparecem na reclamação do cliente antes de aparecer no painel.'],
+      ['pessoas','Quem embarcou','Lista, crachá e lotação conferidos no papel, quando são conferidos.'],
+      ['balanca','Exigências legais','ANTT, órgão estadual e jornada do motorista pedem o dado de cada viagem.'],
+    ] },
+  { tipo:'tela', img:'operacao', dur:B(6), eyebrow:'Operação do dia',
+    titulo:'Planejado × realizado, atualizado o dia todo.',
+    pts:[['Cumprimento do planejado','Viagens previstas e feitas, por contrato e por linha.'],['Alertas do dia por tipo','O que pede ação, sem procurar em relatório.'],['Modo TV','Painel pronto para o telão da central.']] },
+  { tipo:'tela', img:'previsto', dur:B(6), eyebrow:'Prova de serviço',
+    titulo:'Cada viagem conferida, pronta para o contratante.',
+    pts:[['Viagem a viagem','Horário previsto e realizado, km e cumprimento por serviço.'],['Relatório do contrato','O mesmo dado da sua equipe, exportado para o cliente.'],['Contestação com evidência','Trajeto e horário registrados de cada viagem questionada.']] },
+  { tipo:'tela', img:'mapa', dur:B(6), eyebrow:'Mapa ao vivo',
+    titulo:'A frota inteira no mapa, com cada atraso à vista.',
+    pts:[['Mapa 3D ao vivo','Posição, sentido e situação de cada ônibus.'],['Atraso e adiantamento','Comparados ao horário de cada serviço.'],['Filtros','Por linha, contrato, garagem ou veículo.']] },
+  { tipo:'tela', img:'alertas', dur:B(6), eyebrow:'Vídeo com IA',
+    titulo:'Alerta com imagem, local e quem dirigia.',
+    pts:[['ADAS e DMS','Celular, distração, fadiga, pedestre e risco de colisão.'],['Fila de tratamento','Cada alerta com situação, do registro ao fechamento.'],['Velocidade por trecho','Excesso registrado contra o limite da via.']] },
+  { tipo:'tela', img:'contador', dur:B(6), eyebrow:'Passageiros',
+    titulo:'Quem entrou, quem validou e quando.',
+    pts:[['Contador × validador','Embarques contados contra validações, viagem a viagem.'],['Embarque e desembarque','Por faixa de 15 minutos, ao longo do dia.'],['Lotação','Ocupação máxima por viagem, para dimensionar a frota.']] },
+  { tipo:'tela', img:'telemetria', dur:B(6), eyebrow:'Telemetria',
+    titulo:'Consumo e condução, lidos direto da CAN.',
+    pts:[['Km/L real','Consumo e combustível por veículo e por semana.'],['Faixas de condução','Econômica, ruim e marcha lenta, com orientação ao motorista.'],['Falha de leitura','Aviso quando a CAN deixa de enviar dado.']] },
+  { tipo:'motorista', dur:B(6), eyebrow:'Embarcado',
+    titulo:'Uma tela guia o motorista. O app mostra a nota.',
+    pts:[['Terminal ITS','DVR, rastreador, despacho e telemetria num só módulo.'],['Próximo ponto, por voz','Distância, pontos que faltam e faixa econômica.'],['App do motorista','Nota de economia e segurança, e o que melhorar.']] },
+  { tipo:'regras', tema:'dark', dur:B(7), eyebrow:'Exigências legais', tag:'Em implantação',
+    titulo:'O dado que o órgão pede, coletado em cada viagem.',
+    cards:[
+      ['Interestadual · ANTT','Viagem, velocidade, tempo de direção e passageiros, no padrão de monitoramento da ANTT.'],
+      ['Intermunicipal · estado','Relatórios e envio conforme a regra de cada estado, como o DETRO-RJ.'],
+      ['Jornada do motorista','Tempo de direção e de descanso registrados, como pede a Lei 13.103.'],
+      ['Auditoria','Memória de cálculo de cada viagem, disponível para recurso.'],
+    ],
+    lgpd:'<b>LGPD:</b> vídeo, biometria e dados de passageiros com finalidade definida, acesso controlado e prazo de retenção configurável.' },
+  { tipo:'cards', cls:'center', dur:B(7), eyebrow:'Integrações',
+    titulo:'Conversa com os sistemas que você já usa.',
+    cards:[
+      ['codigo','API REST e webhooks','Eventos em tempo real e relatórios para ERP, BI e manutenção.'],
+      ['cartao','Bilhetagem PRODATA','Integração ativa com os validadores: cada validação ligada à viagem.'],
+      ['chip','Aplicações no validador','Interface do motorista e regras de negócio rodando no próprio validador, sem hardware extra.'],
+      ['export','Dados para o contratante','Relatórios do contrato em PDF e Excel, ou direto no sistema do cliente.'],
+    ] },
+  { tipo:'prova', tema:'dark', dur:B(7), eyebrow:'Em operação',
+    titulo:'A mesma base que opera os ônibus do Rio.',
+    stats:[['~4.500','ônibus na operação carioca, em tempo real'],['4','consórcios numa única base'],['SMTR','plataforma usada pela prefeitura do Rio']],
+    nota:'Tecnologia própria: desenvolvida, operada e suportada pela Zirix.' },
+  { tipo:'edicoes', dur:B(8), eyebrow:'Ecossistema ZXits · duas edições',
+    titulo:'Comece no Essencial. Cresça sem trocar de sistema.' },
+  { tipo:'cta', tema:'red', dur:B(12) },
+  { tipo:'logo', tema:'final', dur:B(8), lema:'Fretamento · Intermunicipal · Rodoviário' },
+];
+
+const EDICOES = [
+  { on:true, nome:'Essencial', pub:'Fretamento, intermunicipal, interestadual e escolar.', mods:[['ZXtrack'],['ZXvideo'],['ZXmetric'],['Integrações ZXbus','p']],
+    itens:['Operação do dia e prova de serviço','Mapa ao vivo e alertas com vídeo e IA','Passageiros, bilhetagem e telemetria','ANTT, órgão estadual e jornada','API, webhooks e integrações'] },
+  { nome:'Completo', pub:'Transporte urbano com obrigação de ITS.', mods:[['ZXtrack'],['ZXvideo'],['ZXmetric'],['ZXbus']],
+    itens:['Tudo do Essencial','Envio de dados ao poder concedente','Km validado e regras de subsídio','Headway, comboio e IPK por linha','Relatórios de fiscalização'], mais:[0] },
+];
+
+/* =====================================================================
+   Marcação
+   ===================================================================== */
+const q = new URLSearchParams(location.search);
+const ORI = q.get('o') === 'v' ? 'v' : 'h';
+const MODO = q.get('modo') || 'pdf';
+const H = ORI === 'h';
+document.body.classList.add(ORI, 'modo-' + MODO);
+// versão curta: capa, 3 telas, CTA e logo (durações em batidas)
+const CURTO = [['capa', 5], ['previsto', 5], ['mapa', 5], ['alertas', 5], ['cta', 5], ['logo', 5]];
+const ATIVOS = q.get('corte') === '15'
+  ? CURTO.map(([k, n]) => ({ ...SLIDES.find(s => s.tipo === k || s.img === k), dur: B(n) }))
+  : SLIDES;
+const TOTAL = ATIVOS.filter(s => s.tipo !== 'logo').length;
+const pad2 = n => String(n).padStart(2, '0');
+
+/** Título em palavras animáveis. */
+const words = (s, d0 = .1, step = .04) => {
+  const ws = s.split(' ');
+  return ws.map((w, i) => `<span class="w" data-in="up" data-d="${(d0 + i * step).toFixed(3)}">${w}${i < ws.length - 1 ? ' ' : ''}</span>`).join('');
+};
+const foot = (i, left = 'ZXits Essencial') => `<div class="foot" data-in="fade" data-d=".5"><span>${left}</span><span>${pad2(i + 1)} / ${pad2(TOTAL)}</span></div>`;
+const head = (s) => `<div class="eyebrow" data-in="left" data-d="0">${s.eyebrow}${s.tag ? `<span class="tag">${s.tag}</span>` : ''}</div><h2 class="title">${words(s.titulo)}</h2>`;
+const pts = (s, d0 = .45) => `<div class="points">${s.pts.map((p, k) => `<div class="pt" data-in="${H ? 'left' : 'up'}" data-d="${(d0 + k * .12).toFixed(2)}"><b>${p[0]}</b><span>${p[1]}</span></div>`).join('')}</div>`;
+const cartoes = (cards, d0 = .4) => cards.map((c, k) => `<div class="card ic" data-in="up" data-d="${(d0 + k * .1).toFixed(2)}">${icone(c[0])}<div><h3>${c[1]}</h3><p>${c[2]}</p></div></div>`).join('');
+
+/** Rede da capa: anéis de sinal e uma rota com paradas (SVG em unidades do slide). */
+function rede() {
+  const [w, h] = H ? [1920, 1080] : [1080, 1920];
+  const cx = H ? 1500 : 720, cy = H ? 420 : 380;
+  const aneis = [180, 330, 480, 630, 780].map((r, k) =>
+    `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#fff" stroke-opacity="${(.1 - k * .014).toFixed(3)}" stroke-width="2" data-in="fade" data-d="${(.05 + k * .08).toFixed(2)}"/>`).join('');
+  const rota = H ? `M 980 1080 C 1180 820, 1260 640, 1500 420 S 1820 120, 1920 40`
+                 : `M 1080 700 C 880 650, 640 560, 720 380 S 980 110, 1080 50`;
+  // paradas sobre a rota: posições calculadas depois de montar o SVG (ver posicionaParadas)
+  const pontos = [.42, .2, .78].map((f, k) => `<g class="parada" data-f="${f}" data-in="fade" data-d="${(.9 + k * .15).toFixed(2)}"><circle r="${k ? 11 : 15}" fill="#fff"/>${k ? '' : '<circle r="38" fill="none" stroke="#ff9a90" stroke-width="3"/>'}</g>`).join('');
+  return `<svg class="rede" viewBox="0 0 ${w} ${h}">${aneis}<path class="rota" d="${rota}" fill="none" stroke="#d03530" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="1" data-in="draw" data-d=".2"/>${pontos}</svg>`;
+}
+
+const MODELOS = {
+  capa: () => `
+    ${rede()}
+    <div class="lg" data-in="fade" data-d=".1"><img src="assets/zxits_branco.png"><span class="ed">Essencial</span></div>
+    <div class="inner">
+      <div class="eyebrow" data-in="left" data-d=".3">Fretamento · Intermunicipal · Rodoviário</div>
+      <h1 class="title">${words('Cada viagem comprovada, do embarque ao relatório.', .4, .06)}</h1>
+      <p class="lead" data-in="up" data-d="1.05">A plataforma que opera os ônibus do Rio, na medida da sua frota.</p>
+    </div>
+    <div class="foot" data-in="fade" data-d="1.1"><span>Zirix · 26/27</span><span>zirix.com.br</span></div>`,
+
+  cards: (s, i) => `
+    <div class="inner">${head(s)}
+      <div class="grid2">${cartoes(s.cards)}</div>
+      ${s.nota ? `<p class="note" data-in="up" data-d=".85">${s.nota}</p>` : ''}
+    </div>${foot(i)}`,
+
+  tela: (s, i) => {
+    const [iw, ih] = DIMS[s.img];
+    const w = H ? Math.round(Math.min(1060, 600 * iw / ih)) : 928;
+    return `<div class="inner">${head(s)}
+      <div class="row">
+        <div class="frame" style="width:${w}px" data-in="screen" data-d=".22"><img src="assets/telas/${s.img}.jpg"></div>
+        ${pts(s)}
+      </div></div>${foot(i, TELA_FOOT)}`;
+  },
+
+  motorista: (s, i) => {
+    const th = H ? 560 : 400, ph = th;
+    const tw = Math.round(th * 1604 / 1076);
+    return `<div class="inner">${head(s)}
+      <div class="row">
+        <div class="media" data-in="screen" data-d=".22">
+          <div class="frame" style="width:${tw}px"><img src="assets/telas/terminal.jpg"></div>
+          <div class="phone" style="height:${ph}px"><img src="assets/telas/app1.jpg"></div>
+        </div>
+        ${pts(s)}
+      </div></div>${foot(i, 'Terminal ITS e app do motorista · telas reais')}`;
+  },
+
+  regras: (s, i) => `
+    <div class="inner">${head(s)}
+      <div class="grid2">${s.cards.map((c, k) => `<div class="card" data-in="up" data-d="${(.4 + k * .1).toFixed(2)}"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('')}</div>
+      <div class="lgpd" data-in="up" data-d=".85"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICO.escudo}</svg><span>${s.lgpd}</span></div>
+    </div>${foot(i)}`,
+
+  prova: (s, i) => `
+    <div class="inner" style="justify-content:center">${head(s)}
+      <div class="stats">${s.stats.map((c, k) => `<div class="stat" data-in="up" data-d="${(.4 + k * .12).toFixed(2)}"><div class="n">${c[0]}</div><div class="l">${c[1]}</div></div>`).join('')}</div>
+      <p class="note" data-in="up" data-d=".9" style="margin-top:56px">${s.nota}</p>
+    </div>${foot(i)}`,
+
+  edicoes: (s, i) => `
+    <div class="inner" style="justify-content:center">${head(s)}
+      <div class="eds">${EDICOES.map((e, k) => `<div class="card edc ${e.on ? 'on' : ''}" data-in="up" data-d="${(.4 + k * .14).toFixed(2)}">
+        <h3><span>ZXits ${e.nome}</span>${e.on ? '<small>Esta apresentação</small>' : ''}</h3>
+        <p class="pub">${e.pub}</p>
+        <div class="mods">${e.mods.map(m => `<span class="${m[1] || ''}">${m[0]}</span>`).join('')}</div>
+        <ul>${e.itens.map((t, j) => `<li class="${(e.mais || []).includes(j) ? 'mais' : ''}">${t}</li>`).join('')}</ul></div>`).join('')}</div>
+      <p class="note" data-in="up" data-d=".9">Mesmo ecossistema nas duas edições: a operação <b>muda de edição sem trocar de sistema</b>.</p>
+    </div>${foot(i)}`,
+
+  cta: (s, i) => `
+    <div class="inner">
+      <div class="col">
+        <div class="eyebrow" data-in="left" data-d="0">Próximo passo</div>
+        <h2 class="title">${words('Comece com um piloto em um contrato.', .1, .06)}</h2>
+        <div class="contact" data-in="up" data-d=".7"><small>Fale com a Zirix</small><div>contato@zirix.com.br</div></div>
+      </div>
+      <div class="steps">${[['01', 'Escolha o contrato', 'Um cliente de fretamento ou uma linha para acompanhar.'],
+        ['02', 'Instale e ative', 'Equipamentos instalados, viagens cadastradas e acesso liberado.'],
+        ['03', 'Compare os resultados', 'Viagens comprovadas, alertas e consumo com dados reais.']]
+        .map((c, k) => `<div class="step" data-in="${H ? 'left' : 'up'}" data-d="${(.45 + k * .14).toFixed(2)}"><span class="n">${c[0]}</span><div><h3>${c[1]}</h3><p>${c[2]}</p></div></div>`).join('')}</div>
+    </div>${foot(i)}`,
+
+  logo: s => {
+    const L = (n, cls, kind, d) => `<img class="${cls}" src="assets/logo/zxits_${n}.png" data-in="${kind}" data-d="${d}">`;
+    return `<div class="inner">
+      <div class="marca">${L('onda3', 'onda', 'onda', .62)}${L('onda2', 'onda', 'onda', .5)}${L('onda1', 'onda', 'onda', .38)}
+        ${L('zx', '', 'zx', .05)}${L('barra', 'barra', 'barra', .78)}${L('sufixo', '', 'sufixo', .88)}</div>
+      <span class="ed" data-in="up" data-d="1.1">Essencial</span>
+      <div class="lema" data-in="up" data-d="1.3">${s.lema}</div>
+      <div class="por" data-in="fade" data-d="1.6"><span>uma solução</span><img src="assets/zirix_white.png"></div>
+    </div>`;
+  },
+};
+
+const CLASSE = s => [s.tema === 'dark' || s.tema === 'final' ? 'dark' : '', s.tema === 'red' ? 'red' : '',
+  s.tipo === 'capa' ? 'cover' : s.tipo === 'logo' ? 'final' : s.tipo, s.cls || ''].join(' ');
+const root = document.getElementById('root');
+root.innerHTML = ATIVOS.map((s, i) => `<section class="slide ${CLASSE(s)}" data-i="${i}">${MODELOS[s.tipo](s, i)}</section>`).join('');
+
+/** Coloca as paradas da capa sobre a rota (fração do comprimento do caminho). */
+document.querySelectorAll('.cover .rede').forEach(svg => {
+  const rota = svg.querySelector('.rota'), L = rota.getTotalLength();
+  svg.querySelectorAll('.parada').forEach(g => { const pt = rota.getPointAtLength(L * +g.dataset.f); g.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`); });
+});
+
+let acc = 0;
+window.TIMELINE = ATIVOS.map((s, i) => { const t0 = acc; acc += s.dur; return { i, tipo: s.tipo, inicio: +t0.toFixed(4), fim: +acc.toFixed(4) }; });
+window.BPM = 125;
+window.DURACAO = +(acc + B(2)).toFixed(4);   // cauda: o último acorde soa enquanto escurece
+
+/* =====================================================================
+   Animação determinística: render(t) é função pura do tempo.
+   ===================================================================== */
+const easeOut = x => 1 - Math.pow(1 - x, 4);
+const clamp = x => Math.max(0, Math.min(1, x));
+const sections = [...document.querySelectorAll('.slide')];
+const anims = sections.map(sec => [...sec.querySelectorAll('[data-in]')].map(el => ({ el, kind: el.dataset.in, d: +el.dataset.d })));
+
+function aplica(o, lt, dur) {
+  const p = easeOut(clamp((lt - o.d) / .5));
+  const s = o.el.style;
+  switch (o.kind) {
+    case 'up': s.opacity = p; s.transform = `translateY(${(1 - p) * 36}px)`; break;
+    case 'left': s.opacity = p; s.transform = `translateX(${(1 - p) * -32}px)`; break;
+    case 'fade': o.el.setAttribute('opacity', p); s.opacity = p; break;
+    case 'draw': { const k = easeOut(clamp((lt - o.d) / 1.3)); o.el.setAttribute('stroke-dashoffset', (1 - k).toFixed(4)); break; }
+    case 'zx': s.opacity = p; s.transform = `scale(${.9 + .1 * p})`; break;
+    case 'onda': { // sinal saindo do ZX; no vídeo, as ondas seguem pulsando no tempo da música
+      const pulso = MODO === 'video' && lt > o.d + .5 ? .72 + .28 * Math.cos(2 * Math.PI * (lt - o.d - .5) / (2 * BEAT)) : 1;
+      s.opacity = p * pulso; s.transform = `scale(${.55 + .45 * p})`; break;
+    }
+    case 'barra': s.opacity = p; s.transform = `scaleY(${p})`; break;
+    case 'sufixo': s.opacity = p; s.clipPath = `inset(0 ${(1 - p) * 42}% 0 0)`; s.transform = `translateX(${(1 - p) * -24}px)`; break;
+    case 'screen': { // entra subindo e segue num zoom lento até o fim do slide
+      const k = clamp(lt / dur);
+      s.opacity = p; s.transformOrigin = '30% 25%';
+      s.transform = `translateY(${(1 - p) * 64}px) scale(${(.965 + .035 * p) * (1 + .03 * k)})`; break;
+    }
+  }
+}
+
+window.render = function (t) {
+  const TL = window.TIMELINE, IN = .28;
+  sections.forEach((sec, i) => {
+    const seg = TL[i], next = TL[i + 1];
+    const lt = t - seg.inicio;
+    const vis = lt >= 0 && (!next || t < next.inicio + IN);
+    sec.style.visibility = vis ? 'visible' : 'hidden';
+    if (!vis) return;
+    const pe = easeOut(clamp(lt / IN));
+    sec.style.zIndex = i;
+    sec.style.opacity = i === 0 ? 1 : pe;
+    sec.style.transform = i === 0 ? '' : `translateY(${(1 - pe) * 3.5}%)`;
+    if (!next) { const f = clamp((t - (seg.fim + .1)) / (B(2) - .2)); sec.style.filter = f > 0 ? `brightness(${1 - f})` : ''; }
+    anims[i].forEach(o => aplica(o, lt, seg.fim - seg.inicio));
+  });
+};
+
+if (MODO === 'pdf') anims.forEach(list => list.forEach(o => aplica(o, 99, 1)));
+if (MODO === 'video') window.render(0);
+window.PRONTO = document.fonts.ready.then(() => Promise.all([...document.images].map(im => im.complete ? 1 : new Promise(r => { im.onload = im.onerror = r; }))));
+</script>
+</body>
+</html>

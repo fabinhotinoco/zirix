@@ -9,6 +9,7 @@ zxtrack/
   fonte/               código que gera todas as entregas (deck.html, render.mjs, musica.py)
   entregas/            versões finais para enviar
 zxits/
+  essencial/           ZXits Essencial (fretamento, intermunicipal, rodoviário): deck, vídeos e fonte
   base/
     deck-atual/        deck comercial ZXits para operadoras (PDF WhatsApp 9:16 e email 16:9)
     identidade/        logos e identidade (subir aqui SVG/PNG oficiais)
@@ -33,6 +34,8 @@ zxits/
 | ZXtrack | zxtrack/entregas/ZXtrack_Video_15s_Celular_4K.mp4 | 15,4 s |
 | ZXits | zxits/entregas/ZXits_Video_Celular_4K.mp4 | 61,4 s |
 | ZXits | zxits/entregas/ZXits_Video_15s_Celular_4K.mp4 | 15,4 s |
+| ZXits Essencial | zxits/essencial/entregas/ZXits_Essencial_Video_Celular_4K.mp4 | ver README da pasta |
+| ZXits Essencial | zxits/essencial/entregas/ZXits_Essencial_Video_15s_Celular_4K.mp4 | 15,4 s |
 
 Cada um tem a versão 1080p para enviar direto no WhatsApp (`*_WhatsApp_1080p.mp4`, < 16 MB).
 
